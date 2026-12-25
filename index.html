@@ -20,5 +20,108 @@
   </head>
   <body class="bg-[#FAF4F6] text-[#2C1620] antialiased selection:bg-[#EC5C9B]/20 selection:text-[#2C1620]">
     <div id="root"></div>
-  </body>
+  <!-- PNX NiceCrate FAQ->footer gooey notch + footer interactions (injected 2026-12-25, v1 tagged version-1) -->
+<style>
+#pnx-stage{height:210vh;position:relative;background:#FAF6F2}
+#pnx-sticky{position:sticky;top:0;height:100svh;overflow:hidden;background:#FAF6F2}
+#pnx-panel{position:absolute;top:0;bottom:0;left:50%;transform:translateX(-50%);width:min(1360px,calc(100% - 32px));background:#161013;border-radius:40px 40px 0 0;overflow:hidden}
+#pnx-goo{position:absolute;inset:0;width:100%;height:100%;display:block}
+#pnx-logo{position:absolute;left:50%;top:0;width:118px;height:118px;margin-left:-59px;border-radius:50%;background:#161013;border:1px solid rgba(216,180,90,.55);display:grid;place-items:center;z-index:3;box-shadow:0 24px 50px rgba(0,0,0,.45);will-change:transform}
+#pnx-logo img{width:74%;height:74%;object-fit:contain}
+#pnx-hint{position:absolute;left:0;right:0;top:36%;text-align:center;color:#8f8578;font-size:12px;letter-spacing:.34em;font-weight:700;z-index:2;font-family:'Plus Jakarta Sans',sans-serif}
+#pnx-ring{position:absolute;left:50%;width:150px;height:150px;margin-left:-75px;border:1px solid rgba(216,180,90,.7);border-radius:50%;opacity:0;z-index:1;pointer-events:none}
+@media(max-width:760px){#pnx-logo{width:96px;height:96px;margin-left:-48px}#pnx-panel{width:calc(100% - 24px);border-radius:28px 28px 0 0}}
+/* footer interactions */
+footer li button{position:relative;transition:transform .35s cubic-bezier(.22,1,.36,1),color .3s}
+footer li button::after{content:"";position:absolute;left:0;bottom:-3px;height:1px;width:100%;background:#E07A98;transform:scaleX(0);transform-origin:right;transition:transform .45s cubic-bezier(.22,1,.36,1)}
+footer li button:hover{transform:translateX(5px)}
+footer li button:hover::after{transform:scaleX(1);transform-origin:left}
+footer a,footer button{will-change:transform}
+footer a span[aria-hidden]{transition:transform .4s cubic-bezier(.22,1,.36,1),background .3s}
+footer a:hover span[aria-hidden]{transform:translate(3px,-3px) rotate(45deg)}
+.pnx-giant span{display:inline-block;transform:translateY(46%);opacity:0;transition:transform 1s cubic-bezier(.22,1,.36,1),opacity .8s ease}
+footer.pnx-in .pnx-giant span{transform:none;opacity:1}
+footer .pnx-rise{opacity:0;transform:translateY(30px);transition:opacity .9s ease,transform .9s cubic-bezier(.22,1,.36,1)}
+footer.pnx-in .pnx-rise{opacity:1;transform:none}
+.pnx-pulse{animation:pnxPulse .45s cubic-bezier(.22,1,.36,1)}
+@keyframes pnxPulse{40%{transform:scale(.96)}}
+@media(prefers-reduced-motion:reduce){#pnx-stage{height:70svh}#pnx-hint{display:none}.pnx-giant span,footer .pnx-rise{opacity:1;transform:none;transition:none}}
+</style>
+<script>
+(function(){
+if(window.__pnxNotch)return;window.__pnxNotch=1;
+var tries=0;
+function init(){
+ var footer=document.querySelector('footer'),faq=document.getElementById('faq');
+ if(!footer||!faq){if(++tries<100)setTimeout(init,120);return}
+ /* --- stage between FAQ and footer --- */
+ var wrap=footer.parentElement; wrap.style.paddingTop='0';
+ var stage=document.createElement('section');stage.id='pnx-stage';stage.setAttribute('aria-label','Paras NX');
+ stage.innerHTML='<div id="pnx-sticky"><div id="pnx-panel"><svg id="pnx-goo" aria-hidden="true"><path id="pnx-path" fill="#FAF6F2"/></svg><div id="pnx-hint">KEEP SCROLLING</div><div id="pnx-ring"></div><div id="pnx-logo"><img src="./pnx-logo.png" alt="Paras NX logo"></div></div></div>';
+ wrap.parentElement.insertBefore(stage,wrap);
+ /* --- footer fixes + interactions --- */
+ footer.querySelectorAll('a[href*="wa.me/919000000000"]').forEach(function(a){a.href=a.href.replace('919000000000','919515232063')});
+ var giant=[].slice.call(footer.querySelectorAll('div')).filter(function(d){return d.getAttribute('aria-hidden')==='true'&&/PARAS/.test(d.textContent)})[0];
+ if(giant){giant.classList.add('pnx-giant');var txt=giant.textContent.trim();giant.textContent='';
+  txt.split('').forEach(function(ch,i){var s=document.createElement('span');s.textContent=ch===' '?'\u00A0':ch;s.style.transitionDelay=(i*55)+'ms';giant.appendChild(s)});}
+ [].slice.call(footer.children).forEach(function(c,i){if(c!==giant){c.classList.add('pnx-rise');c.style.transitionDelay=(i*110)+'ms'}});
+ new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)footer.classList.add('pnx-in')})},{threshold:.12}).observe(footer);
+ /* magnetic hover on footer CTAs + back-to-top */
+ if(matchMedia('(pointer:fine)').matches){
+  footer.querySelectorAll('a,button').forEach(function(el){
+   el.addEventListener('mousemove',function(ev){var r=el.getBoundingClientRect();
+    el.style.transform='translate('+((ev.clientX-r.left)/r.width-.5)*7+'px,'+((ev.clientY-r.top)/r.height-.5)*5+'px)'});
+   el.addEventListener('mouseleave',function(){el.style.transform=''});
+  });
+  /* giant wordmark mouse parallax */
+  if(giant)footer.addEventListener('mousemove',function(ev){
+   var x=(ev.clientX/innerWidth-.5)*14;giant.style.transform='translateX('+x+'px)'});
+ }
+ footer.querySelectorAll('button').forEach(function(b){b.addEventListener('click',function(){
+  b.classList.remove('pnx-pulse');void b.offsetWidth;b.classList.add('pnx-pulse')})});
+ /* --- gooey notch scrub --- */
+ var sticky=document.getElementById('pnx-sticky'),panel=document.getElementById('pnx-panel'),
+ svg=document.getElementById('pnx-goo'),path=document.getElementById('pnx-path'),
+ logo=document.getElementById('pnx-logo'),hint=document.getElementById('pnx-hint'),ring=document.getElementById('pnx-ring'),
+ reduced=matchMedia('(prefers-reduced-motion: reduce)');
+ var clamp=function(v,a,b){return Math.min(b,Math.max(a,v))},lerp=function(a,b,t){return a+(b-a)*t},
+ easeIO=function(t){return t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2},easeOut=function(t){return 1-Math.pow(1-t,3)};
+ var cur=reduced.matches?1:0,prev=cur;
+ function frame(){
+  var W=panel.clientWidth,H=panel.clientHeight,cx=W/2;
+  var total=stage.offsetHeight-sticky.clientHeight;
+  var target=reduced.matches?1:clamp((scrollY-stage.offsetTop)/Math.max(total,1),0,1);
+  cur+=(target-cur)*0.085;if(Math.abs(target-cur)<0.0004)cur=target;
+  var vel=cur-prev;prev=cur;var p=cur;
+  var base=Math.min(150,H*0.17),R=Math.min(46,W*0.06),lr=logo.offsetWidth/2,depth,neck;
+  if(p<.55){var t=easeIO(p/.55);depth=lerp(34,H*0.34,t);neck=lerp(Math.min(250,W*.6),Math.min(158,W*.42),t)}
+  else if(p<.72){var t2=easeIO((p-.55)/.17);depth=lerp(H*0.34,H*0.40,t2);neck=lerp(Math.min(158,W*.42),Math.min(72,W*.2),t2)}
+  else{var t3=(p-.72)/.28,snap=easeOut(t3)+Math.sin(t3*Math.PI*2.2)*(1-t3)*0.16;
+   depth=Math.max(0,lerp(H*0.40,0,snap));neck=lerp(Math.min(72,W*.2),Math.min(250,W*.6),easeOut(t3))}
+  var tip=base+depth,hw=neck/2,k=clamp(depth/70,0,1),bulge=lerp(hw,lr+15,k),to=16*k;
+  path.setAttribute('d','M0 0 H'+W+' V'+(base-R)+' Q'+W+' '+base+' '+(W-R)+' '+base+' H'+(cx+hw)+
+   ' C '+(cx+hw-6)+' '+(base+depth*.42)+', '+(cx+bulge)+' '+(base+depth*.62)+', '+(cx+bulge*.82)+' '+(tip-depth*.06)+
+   ' C '+(cx+bulge*.62)+' '+(tip+to)+', '+(cx+lr*.55)+' '+(tip+to)+', '+cx+' '+(tip+to)+
+   ' C '+(cx-lr*.55)+' '+(tip+to)+', '+(cx-bulge*.62)+' '+(tip+to)+', '+(cx-bulge*.82)+' '+(tip-depth*.06)+
+   ' C '+(cx-bulge)+' '+(base+depth*.62)+', '+(cx-hw+6)+' '+(base+depth*.42)+', '+(cx-hw)+' '+base+
+   ' H'+R+' Q0 '+base+' 0 '+(base-R)+' Z');
+  svg.setAttribute('viewBox','0 0 '+W+' '+H);
+  var rideY=tip-lr+8,landY=H*0.44,y;
+  if(p<.62)y=rideY;
+  else{var t4=(p-.62)/.38,drop=t4<.72?easeIO(t4/.72)*0.92:0.92+easeOut((t4-.72)/.28)*0.08;
+   y=lerp(base+H*0.359-lr+8,landY,drop)}
+  var stretch=clamp(1+vel*7,0.86,1.22),squash=p>.94?1-Math.sin((p-.94)/.06*Math.PI)*0.10:1;
+  logo.style.transform='translateY('+(y-lr)+'px) scale('+Math.min(1.14,2-stretch)+','+(stretch*squash)+')';
+  hint.style.opacity=clamp(1-p*3.2,0,1);
+  var rp=clamp((p-.93)/.07,0,1);
+  ring.style.top=(landY-75)+'px';ring.style.opacity=Math.sin(rp*Math.PI)*.75;
+  ring.style.transform='scale('+(1+rp*.9)+')';
+  requestAnimationFrame(frame);
+ }
+ requestAnimationFrame(frame);
+}
+init();
+})();
+</script>
+</body>
 </html>
