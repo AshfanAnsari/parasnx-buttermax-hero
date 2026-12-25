@@ -20,20 +20,57 @@
   </head>
   <body class="bg-[#FAF4F6] text-[#2C1620] antialiased selection:bg-[#EC5C9B]/20 selection:text-[#2C1620]">
     <div id="root"></div>
-  <!-- Paras FAQ/drop/footer adapted verbatim from cloned NiceCrate ~/workspace/nicecrate-clone (Abdul clone), v1 tagged version-1 -->
+  <!-- Paras FAQ/drop/newsletter/footer rebuilt verbatim from cloned NiceCrate ~/workspace/nicecrate-clone/index.html (source of truth).
+     Structure/animation/CSS copied; swaps = Paras content + palette values + #pnx-nc scoping + GSAP->vanilla (same triggers/eases).
+     Removed from previous adapt: invented single-stage newsletter, WhatsApp pill in glass card, merged footer navs/touch/arc.
+     Restored: light-stage inset/round scrub, fluid fields, desktop+mobile newsletter stages, icon tiles, bezier, type card,
+     no-spam, email form, swap-text footer navs, social row, bottom bar, clone arc path. version-1 tag untouched. -->
 <style>
-#pnx-nc{--background:#FAF6F2;--foreground:#161013;--white:#fff;--purple:#a574f4;--orange:#5b1226;--grey-900:#2b161f;--grey-800:#202020;--grey-200:#8c8c8a;--grey-100:#a7a7a6;--font-sans:'Plus Jakarta Sans',Arial,sans-serif;--font-mono:'IBM Plex Mono',monospace;background:#FAF6F2;color:#161013;font-family:var(--font-sans);overflow:clip}
+#pnx-nc{--background:#FAF6F2;--foreground:#161013;--white:#fff;--purple:#0E4D3C;--orange:#5B1226;--error:oklch(80.8% .114 19.571);--grey-900:#2B161F;--grey-800:#34202A;--grey-700:#3E2833;--grey-600:#4A323F;--grey-500:#573E4B;--grey-400:#6B5561;--grey-300:#8A7580;--grey-200:#A9909B;--grey-100:#C9B8C0;--font-sans:'Plus Jakarta Sans',Arial,sans-serif;--font-mono:'IBM Plex Mono',ui-monospace,monospace;position:relative;isolation:isolate;background:var(--foreground);color:var(--foreground);font-family:var(--font-sans);overflow:clip}
 #pnx-nc *,#pnx-nc *::before,#pnx-nc *::after{box-sizing:border-box;margin:0;padding:0}
-#pnx-nc ul{list-style:none}#pnx-nc a,#pnx-nc button{font:inherit;color:inherit;background:transparent;text-decoration:none;border:0}
-#pnx-nc button{cursor:pointer}#pnx-nc img,#pnx-nc svg{display:block}
-#pnx-nc .h2{font-size:6rem;letter-spacing:-.05em;font-weight:400;line-height:1}
-#pnx-nc .h4{font-size:3rem;letter-spacing:-.05em;font-weight:500;line-height:1}
-#pnx-nc .h6{font-size:1.125rem;letter-spacing:-.025em;font-weight:500;line-height:1.375}
-#pnx-nc .body2{font-size:.875rem;line-height:1.43}#pnx-nc .body3{font-size:.75rem;line-height:1.5}
+#pnx-nc ul{list-style:none}#pnx-nc a,#pnx-nc button,#pnx-nc input{font:inherit;color:inherit;background:transparent;text-decoration:none;border:0}
+#pnx-nc button{cursor:pointer}#pnx-nc img,#pnx-nc svg,#pnx-nc canvas{display:block;vertical-align:middle}
+/* Paras accent-on-dark: clone --orange is used for both fills and text-on-dark;
+   maroon fill #5B1226 is unreadable as text on #161013, so text accent is rose. */
 #pnx-nc .text-orange{color:#E07A98}
-@media(max-width:1024px){#pnx-nc .h2{font-size:4rem}#pnx-nc .h4{font-size:2.25rem}}
-@media(max-width:767px){#pnx-nc .h2{font-size:2.5rem}#pnx-nc .h4{font-size:1.75rem}#pnx-nc .body2{font-size:.8125rem}}
-/* Swap text micro-animation */
+#pnx-nc #drop-badge img{width:68%;height:68%;object-fit:contain}
+#pnx-nc .nl-icon-tile svg{fill:none;stroke:var(--background);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+@media (prefers-reduced-motion: reduce){#pnx-nc .swap-a,#pnx-nc .swap-b,#pnx-nc .ink-blob,#pnx-nc .faq-item,#pnx-nc .faq-ans-grid,#pnx-nc .faq-ans-box{transition:none}}
+
+    #pnx-nc .font-mono { font-family: var(--font-mono); }
+    #pnx-nc .h1 { font-size: 9vw; letter-spacing: -0.025em; font-weight: 400; line-height: 0.95; font-style: normal; }
+    #pnx-nc .h2 { font-size: 6rem; letter-spacing: -0.05em; font-weight: 400; line-height: 1; font-style: normal; }
+    #pnx-nc .h3 { font-size: 4.5rem; letter-spacing: -0.05em; font-weight: 400; line-height: 1; font-style: normal; }
+    #pnx-nc .h4 { font-size: 3rem; letter-spacing: -0.05em; font-weight: 500; line-height: 1; font-style: normal; }
+    #pnx-nc .h5 { font-size: 1.5rem; letter-spacing: -0.025em; font-weight: 500; line-height: 1.2; font-style: normal; }
+    #pnx-nc .h6 { font-size: 1.125rem; letter-spacing: -0.025em; font-weight: 500; line-height: 1.375; font-style: normal; }
+    #pnx-nc .p { font-size: 1rem; letter-spacing: 0; font-weight: 400; line-height: 1.375; font-style: normal; }
+    #pnx-nc .body2 { font-size: 0.875rem; letter-spacing: 0; font-weight: 400; line-height: 1.43; font-style: normal; }
+    #pnx-nc .body3 { font-size: 0.75rem; letter-spacing: 0; font-weight: 400; line-height: 1.5; font-style: normal; }
+
+    @media (max-width: 1024px) {
+      #pnx-nc .h1 { font-size: 10vw; }
+      #pnx-nc .h2 { font-size: 4rem; }
+      #pnx-nc .h3 { font-size: 3.375rem; }
+      #pnx-nc .h4 { font-size: 2.25rem; }
+      #pnx-nc .h5 { font-size: 1.35rem; }
+      #pnx-nc .h6 { font-size: 1.05rem; }
+      #pnx-nc .p { font-size: 0.9375rem; }
+      #pnx-nc .body2 { font-size: 0.8125rem; }
+    }
+    @media (max-width: 767px) {
+      #pnx-nc .h1 { font-size: 12vw; }
+      #pnx-nc .h2 { font-size: 2.5rem; }
+      #pnx-nc .h3 { font-size: 2.25rem; }
+      #pnx-nc .h4 { font-size: 1.75rem; }
+      #pnx-nc .h5 { font-size: 1.25rem; }
+      #pnx-nc .h6 { font-size: 1rem; }
+      #pnx-nc .p { font-size: 0.875rem; }
+      #pnx-nc .body2 { font-size: 0.8125rem; }
+      #pnx-nc .body3 { font-size: 0.6875rem; }
+    }
+    #pnx-nc .text-orange { color: var(--orange); }
+    /* Swap text micro-animation */
     #pnx-nc .swap-wrap { position: relative; display: block; overflow: hidden; }
     #pnx-nc .swap-a { display: block; transition: transform 300ms cubic-bezier(0.6, 0, 0.2, 1); }
     #pnx-nc .swap-b { position: absolute; inset: 0; display: block; transform: translateY(100%); transition: transform 300ms cubic-bezier(0.6, 0, 0.2, 1); }
@@ -86,8 +123,20 @@
     #pnx-nc .ink-dark .ink-chip { background: var(--background); color: var(--foreground); }
     #pnx-nc .ink-dark:hover .ink-chip { background: var(--white); color: var(--orange); }
 
-    
-/* FAQ */
+    /* Fluid field canvas + dot overlay */
+    #pnx-nc .fluid-wrap { pointer-events: none; position: absolute; inset: 0; z-index: -10; }
+    #pnx-nc .fluid-canvas-sticky { position: sticky; top: 0; display: block; height: 100lvh; width: 100%; }
+    #pnx-nc .fluid-canvas-abs { position: absolute; inset: 0; display: block; width: 100%; height: 100%; }
+    #pnx-nc .fluid-dots {
+      position: absolute; inset: 0; z-index: 1;
+      background-image: radial-gradient(circle, rgba(0, 0, 0, 0.12) 0.45px, transparent 0.95px);
+      background-size: 6.4px 6.4px;
+    }
+    #pnx-nc .fluid-dots.dark {
+      background-image: radial-gradient(circle, rgba(255, 255, 255, 0.05) 0.45px, transparent 0.95px);
+    }
+    #pnx-nc .soon-badge { border-radius: 0.25rem; background: var(--orange); padding: 0 0.375rem; font-family: var(--font-mono); font-weight: 500; text-transform: uppercase; color: var(--white); }
+    /* FAQ */
     #pnx-nc .faq-section {
       position: relative; display: grid; grid-template-columns: 1fr 1.4fr;
       gap: 6vw; padding: 0 4vw 24vh;
@@ -161,14 +210,123 @@
       transform: translate(-50%, -50%) scale(0); align-items: center; justify-content: center;
       border-radius: 9999px; background: var(--foreground); color: var(--background);
     }
-    @media (max-width: 1024px) { .drop-badge { width: 5rem; height: 5rem; } }
-    @media (max-width: 767px) { .drop-badge { width: 4rem; height: 4rem; } }
+    @media (max-width: 1024px) { #pnx-nc .drop-badge { width: 5rem; height: 5rem; } }
+    @media (max-width: 767px) { #pnx-nc .drop-badge { width: 4rem; height: 4rem; } }
     #pnx-nc .drop-inner { position: relative; padding-top: 16rem; }
-    @media (max-width: 1024px) { .drop-inner { padding-top: 11rem; } }
-    @media (max-width: 767px) { .drop-inner { padding-top: 8rem; } }
+    @media (max-width: 1024px) { #pnx-nc .drop-inner { padding-top: 11rem; } }
+    @media (max-width: 767px) { #pnx-nc .drop-inner { padding-top: 8rem; } }
 
-    
-/* Footer */
+    /* Newsletter Desktop vs Tablet/Mobile */
+    #pnx-nc .nl-desktop { padding-bottom: 10vw; display: block; }
+    #pnx-nc .nl-mobile { padding-bottom: 10vw; display: none; }
+    @media (max-width: 1024px) { #pnx-nc .nl-desktop { display: none; } #pnx-nc .nl-mobile { display: block; } }
+    @media (max-width: 767px) { #pnx-nc .nl-mobile { padding-bottom: 16vw; } }
+
+    #pnx-nc .nl-stage-d { position: relative; margin: 0 auto; height: 66vw; width: 100%; max-width: 90rem; overflow-x: clip; color: var(--background); }
+    #pnx-nc .nl-stage-m { position: relative; margin: 0 auto; height: 120vw; width: 100%; max-width: 90rem; overflow-x: clip; color: var(--background); }
+    #pnx-nc .nl-m-ring-1 { position: absolute; left: 50%; top: 46%; width: 78vw; height: 78vw; transform: translate(-50%,-50%); border-radius: 9999px; border: 1px dashed rgba(250,246,242,0.15); }
+    #pnx-nc .nl-m-ring-2 { position: absolute; left: 50%; top: 46%; width: 46vw; height: 46vw; transform: translate(-50%,-50%); border-radius: 9999px; border: 1px dashed rgba(250,246,242,0.1); }
+    #pnx-nc .nl-m-title-wrap { position: absolute; left: 6%; right: 6%; top: 3vw; z-index: 20; width: 70vw; }
+    #pnx-nc .nl-m-title { text-transform: capitalize; color: var(--background); font-size: 4.5vw; font-weight: 400; line-height: 1.08; letter-spacing: -0.025em; }
+    #pnx-nc .nl-m-bezier { pointer-events: none; position: absolute; left: 6%; top: 14vw; width: 18vw; z-index: 10; }
+    #pnx-nc .nl-m-fig { position: absolute; right: 6%; top: 12vw; z-index: 10; width: 20vw; height: 20vw; }
+    #pnx-nc .nl-m-card-wrap { position: absolute; left: 5%; right: 5%; top: 38vw; z-index: 30; margin: 0 auto; width: 68vw; }
+    #pnx-nc .nl-m-card { border-radius: 2.5vw; border: 1px solid rgba(250,246,242,0.25); background: rgba(0,0,0,0.9); padding: 2.5vw; box-shadow: 0 25px 60px -15px rgba(0,0,0,0.8); backdrop-filter: blur(24px); -webkit-backdrop-filter: blur(24px); }
+    #pnx-nc .nl-m-card-h { font-size: 2.6vw; font-weight: 500; color: var(--background); letter-spacing: -0.025em; }
+    #pnx-nc .nl-m-card-p { margin-top: 1.2vw; font-size: 1.6vw; color: rgba(250,246,242,0.8); line-height: 1.6; }
+    #pnx-nc .nl-m-form { margin-top: 2vw; }
+    #pnx-nc .nl-m-status { margin-top: 0.8vw; min-height: 1.2vw; padding-left: 0.5vw; font-size: 1.4vw; color: rgba(250,246,242,0.5); }
+    #pnx-nc .nl-m-svg-sm { width: 2.4vw; height: 2.4vw; }
+    #pnx-nc .nl-m-star { position: absolute; left: 6%; top: 82vw; z-index: 10; width: 18vw; height: 18vw; }
+    #pnx-nc .nl-m-type-wrap { position: absolute; right: 6%; top: 83vw; z-index: 20; width: 28vw; }
+    #pnx-nc .nl-m-type { border-radius: 1.8vw; border: 1px solid rgba(250,246,242,0.15); background: rgba(250,246,242,0.05); padding: 1.6vw; backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); }
+    #pnx-nc .nl-m-type-aa { font-size: 2.6vw; font-weight: 500; line-height: 1; }
+    #pnx-nc .nl-m-type-name { font-size: 1.4vw; font-weight: 500; line-height: 1.2; }
+    #pnx-nc .nl-m-type-meta { font-size: 1.1vw; color: rgba(250,246,242,0.5); line-height: 1.2; }
+    #pnx-nc .nl-m-type-swatches { margin-top: 1vw; display: flex; align-items: center; gap: 0.8vw; border-top: 1px solid rgba(250,246,242,0.1); padding-top: 1vw; }
+    #pnx-nc .nl-m-swatch { width: 1.6vw; height: 1.6vw; border-radius: 9999px; border: 1px solid rgba(250,246,242,0.2); }
+    #pnx-nc .nl-m-nospam-wrap { position: absolute; left: 6%; top: 104vw; }
+    #pnx-nc .nl-m-nospam { font-size: 1.4vw; text-transform: uppercase; color: rgba(250,246,242,0.7); letter-spacing: 0.05em; line-height: 1.6; }
+    @media (max-width: 767px) {
+      #pnx-nc .nl-stage-m { height: 220vw; }
+      #pnx-nc .nl-m-ring-1 { width: 95vw; height: 95vw; }
+      #pnx-nc .nl-m-ring-2 { width: 60vw; height: 60vw; }
+      #pnx-nc .nl-m-title-wrap { top: 5vw; width: 88vw; }
+      #pnx-nc .nl-m-title { font-size: 8vw; }
+      #pnx-nc .nl-m-bezier { top: 26vw; width: 30vw; }
+      #pnx-nc .nl-m-fig { top: 22vw; width: 32vw; height: 32vw; }
+      #pnx-nc .nl-m-card-wrap { top: 68vw; width: 90vw; }
+      #pnx-nc .nl-m-card { border-radius: 5vw; padding: 5vw; }
+      #pnx-nc .nl-m-card-h { font-size: 5.5vw; }
+      #pnx-nc .nl-m-card-p { margin-top: 2.5vw; font-size: 3.5vw; }
+      #pnx-nc .nl-m-form { margin-top: 4vw; }
+      #pnx-nc .nl-m-status { margin-top: 1.5vw; min-height: 2vw; font-size: 2.8vw; }
+      #pnx-nc .nl-m-svg-sm { width: 5vw; height: 5vw; }
+      #pnx-nc .nl-m-star { top: 142vw; width: 32vw; height: 32vw; }
+      #pnx-nc .nl-m-type-wrap { top: 144vw; width: 42vw; }
+      #pnx-nc .nl-m-type { border-radius: 3.2vw; padding: 3.2vw; }
+      #pnx-nc .nl-m-type-aa { font-size: 4.5vw; }
+      #pnx-nc .nl-m-type-name { font-size: 3vw; }
+      #pnx-nc .nl-m-type-meta { font-size: 2.4vw; }
+      #pnx-nc .nl-m-type-swatches { margin-top: 2vw; gap: 1.5vw; padding-top: 2vw; }
+      #pnx-nc .nl-m-swatch { width: 3.2vw; height: 3.2vw; }
+      #pnx-nc .nl-m-nospam-wrap { top: 192vw; }
+      #pnx-nc .nl-m-nospam { font-size: 2.8vw; }
+    }
+
+    #pnx-nc .nl-ring-1 { position: absolute; left: 50%; top: 52%; width: 78vw; height: 78vw; transform: translate(-50%, -50%); border-radius: 9999px; border: 1px dashed rgba(250,246,242,0.15); }
+    #pnx-nc .nl-ring-2 { position: absolute; left: 50%; top: 52%; width: 46vw; height: 46vw; transform: translate(-50%, -50%); border-radius: 9999px; border: 1px dashed rgba(250,246,242,0.1); }
+    #pnx-nc .nl-icon-tile {
+      display: flex; transform: translate(-50%, -50%); align-items: center; justify-content: center;
+      border-radius: 28%; border: 1px solid rgba(250,246,242,0.15); background: var(--foreground);
+    }
+    #pnx-nc .nl-glass-card {
+      border-radius: 2vw; border: 1px solid rgba(250,246,242,0.2);
+      background: rgba(0,0,0,0.45); padding: 1.6vw; box-shadow: 0 25px 50px -12px rgba(0,0,0,0.5);
+      backdrop-filter: blur(24px); -webkit-backdrop-filter: blur(24px);
+    }
+    #pnx-nc .nl-type-card {
+      border-radius: 1.4vw; border: 1px solid rgba(250,246,242,0.15);
+      background: rgba(250,246,242,0.05); padding: 1vw;
+      backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+    }
+    #pnx-nc .nl-input-shell {
+      display: flex; align-items: center; gap: 0.8vw; border-radius: 9999px;
+      border: 1px solid rgba(250,246,242,0.15); background: rgba(250,246,242,0.05);
+      padding: 0.35vw 0.35vw 0.35vw 1.2vw; transition: all 300ms;
+    }
+    #pnx-nc .nl-input-shell:hover { border-color: rgba(250,246,242,0.3); }
+    #pnx-nc .nl-input-shell:focus-within { border-color: rgba(250,246,242,0.5); background: rgba(250,246,242,0.1); box-shadow: 0 0 0 0.3vw rgba(250,246,242,0.06); }
+    #pnx-nc .nl-input { min-width: 0; flex: 1; background: transparent; font-weight: 500; outline: none; font-size: 1rem; color: var(--background); }
+    #pnx-nc .nl-input::placeholder { color: rgba(250,246,242,0.3); }
+    #pnx-nc .nl-submit-btn {
+      position: relative; display: flex; width: 2.8vw; height: 2.8vw; flex-shrink: 0;
+      align-items: center; justify-content: center; overflow: hidden; border-radius: 9999px;
+      background: var(--background); color: var(--foreground); transition: transform 300ms, color 300ms;
+    }
+    #pnx-nc .nl-submit-btn:hover { color: var(--white); }
+    #pnx-nc .nl-submit-btn:active { transform: scale(0.9); }
+    #pnx-nc .nl-submit-blob {
+      position: absolute; left: var(--x, 50%); top: var(--y, 50%);
+      width: 6vw; height: 6vw; transform: translate(-50%, -50%) scale(0);
+      border-radius: 9999px; background: var(--orange);
+      transition: transform 500ms cubic-bezier(0.65, 0, 0.35, 1);
+    }
+    #pnx-nc .nl-submit-btn:hover .nl-submit-blob { transform: translate(-50%, -50%) scale(1); }
+
+    @media (max-width: 1024px) {
+      #pnx-nc .nl-input-shell { gap: 1.5vw; padding: 0.8vw 0.8vw 0.8vw 2.5vw; }
+      #pnx-nc .nl-submit-btn { width: 5.5vw; height: 5.5vw; }
+      #pnx-nc .nl-submit-blob { width: 12vw; height: 12vw; }
+    }
+    @media (max-width: 767px) {
+      #pnx-nc .nl-input-shell { gap: 3vw; padding: 1.6vw 1.6vw 1.6vw 4.5vw; }
+      #pnx-nc .nl-input { font-size: 0.875rem; }
+      #pnx-nc .nl-submit-btn { width: 11vw; height: 11vw; }
+      #pnx-nc .nl-submit-blob { width: 24vw; height: 24vw; }
+    }
+
+    /* Footer */
     #pnx-nc .footer-outer { padding-bottom: 1.5rem; }
     #pnx-nc .footer-box { position: relative; margin: 6vw 1.5rem 0; overflow: hidden; color: var(--background); }
     #pnx-nc .footer-goo-bg { position: absolute; inset: 0; display: flex; flex-direction: column; filter: url(#footer-goo); will-change: transform; }
@@ -239,101 +397,456 @@
       #pnx-nc .footer-project-card { width: 86vw; }
       #pnx-nc .footer-bottom-bar { margin-top: 8vw; flex-direction: column; align-items: flex-start; gap: 3vw; }
     }
-
-    
-#pnx-nc .faq-section{padding-top:8vh}
-#pnx-nc #drop-badge img{width:68%;height:68%;object-fit:contain}
-
-
-#pnx-nc .nl-stage{position:relative;margin:0 auto;height:66vw;max-height:980px;min-height:640px;width:100%;max-width:90rem;overflow:clip}
-#pnx-nc .nl-ring{position:absolute;border:1px solid rgba(250,246,242,.14);border-radius:50%;pointer-events:none}
-#pnx-nc .nl-ring-1{width:44vw;height:44vw;right:-8vw;top:-6vw}
-#pnx-nc .nl-ring-2{width:30vw;height:30vw;left:-6vw;bottom:4vw}
-#pnx-nc .nl-card{position:absolute;overflow:hidden;border-radius:1.6rem;background:#2b161f;box-shadow:0 30px 80px rgba(0,0,0,.45)}
-#pnx-nc .nl-card img{width:100%;height:100%;object-fit:cover}
-#pnx-nc .nl-card-a{left:3%;top:34%;width:30vw;height:30vw;transform:rotate(-6deg)}
-#pnx-nc .nl-card-b{left:58%;top:4%;width:34vw;height:34vw;transform:rotate(4deg)}
-#pnx-nc .nl-title{position:absolute;left:5%;top:8%;z-index:20;width:46vw;color:var(--background)}
-#pnx-nc .nl-glass{position:absolute;left:17%;top:46%;z-index:30;width:31vw;max-width:460px;padding:1.8rem;border-radius:1.4rem;background:rgba(250,246,242,.08);border:1px solid rgba(250,246,242,.16);backdrop-filter:blur(18px)}
-#pnx-nc .nl-glass p{margin-top:.7rem;opacity:.82;line-height:1.6}
-#pnx-nc .nl-wa{display:inline-flex;gap:.6rem;align-items:center;margin-top:1.2rem;padding:.85rem 1.4rem;border-radius:999px;background:var(--background);color:var(--foreground);font-weight:600;transition:transform .3s}
-#pnx-nc .nl-wa:hover{transform:scale(1.04)}
-#pnx-nc .nl-type{position:absolute;left:72%;top:66%;z-index:20;display:flex;gap:1rem;align-items:flex-end;padding:1rem 1.2rem;border-radius:1rem;background:rgba(250,246,242,.06);border:1px solid rgba(250,246,242,.12)}
-@media(max-width:767px){#pnx-nc .nl-stage{height:150vw;min-height:620px}#pnx-nc .nl-title{width:88vw;top:2%}#pnx-nc .nl-card-a{width:52vw;height:52vw;top:30%}#pnx-nc .nl-card-b{width:48vw;height:48vw;left:46%;top:16%}#pnx-nc .nl-glass{left:5%;top:58%;width:90vw}#pnx-nc .nl-type{display:none}}
+/* after clone CSS so the rose text-accent wins over var(--orange) on dark */
+#pnx-nc .text-orange{color:#E07A98}
 </style>
-<script>const PNX_HTML="\n<div id=\"pnx-nc\">\n<section id=\"faq\" class=\"faq-section\" aria-labelledby=\"faq-heading\">\n <div class=\"faq-left\">\n  <span class=\"faq-rise faq-badge body3\">FAQ</span>\n  <h2 id=\"faq-heading\" class=\"faq-copy faq-heading h2\">Good<br>questions</h2>\n  <p class=\"faq-copy faq-blurb body2\">Everything shoppers ask before ordering. Still unsure? Message us on WhatsApp and a real stylist answers.</p>\n  <div class=\"faq-rise faq-cta-wrap\"><a href=\"https://wa.me/919515232063\"  class=\"ink-btn ink-dark has-arrow body2 group\"><span class=\"ink-blob\" aria-hidden=\"true\"></span><span class=\"ink-label\"><span class=\"swap-wrap\"><span class=\"swap-a\">Ask a question</span><span class=\"swap-b\" aria-hidden=\"true\">Ask a question</span></span></span><span class=\"ink-chip\"><span class=\"ink-chip-arr out\"><svg viewBox=\"0 0 24 24\" style=\"width:1rem;height:1rem;\"><path d=\"M4 12h15M13 6l6 6-6 6\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg></span><span class=\"ink-chip-arr in\" aria-hidden=\"true\"><svg viewBox=\"0 0 24 24\" style=\"width:1rem;height:1rem;\"><path d=\"M4 12h15M13 6l6 6-6 6\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg></span></span></a></div>\n </div>\n <ul id=\"faq-list\" class=\"faq-list\"></ul>\n</section>\n<section id=\"drop-section\">\n <div class=\"drop-backdrop-ext\"></div>\n <div id=\"drop-curve\" class=\"drop-curve\"></div>\n <div id=\"drop-badge\" class=\"drop-badge\"><img src=\"./pnx-logo.png\" alt=\"Paras NX\"></div>\n\n <div class=\"drop-inner\">\n  <div class=\"nl-stage\">\n   <div class=\"plx nl-ring nl-ring-1\" data-speed=\"0.04\" data-rotate=\"16\"></div>\n   <div class=\"plx nl-ring nl-ring-2\" data-speed=\"0.08\" data-rotate=\"-24\"></div>\n   <div class=\"plx nl-card nl-card-a\" data-speed=\"0.096\" data-rotate=\"-4.8\"><img src=\"./products/p1.jpg\" alt=\"Paras NX bridal set\"></div>\n   <div class=\"plx nl-card nl-card-b\" data-speed=\"0.064\" data-rotate=\"4\"><img src=\"./products/p4.jpg\" alt=\"Paras NX temple jewellery\"></div>\n   <div class=\"plx nl-title\" data-speed=\"0.16\" data-rotate=\"-2.4\"><h2 class=\"h2\">Fresh <span class=\"text-orange\">designs</span><br>in your inbox</h2></div>\n   <div class=\"plx nl-glass\" data-speed=\"-0.02\" data-rotate=\"1.6\">\n     <h3 class=\"h6\">Join the Paras list</h3>\n     <p class=\"body3\">One short message when a new bridal, temple or kemp design lands \u2014 with live photos and launch prices. Nothing else.</p>\n     <a class=\"nl-wa\" href=\"https://wa.me/919515232063?text=Add%20me%20to%20the%20Paras%20NX%20new%20designs%20list\">Join on WhatsApp <span>\u2192</span></a>\n     <p class=\"body3 nl-note\">No spam, only new designs \u00b7 Begum Bazar, Hyderabad</p>\n   </div>\n   <div class=\"plx nl-type\" data-speed=\"0.24\" data-rotate=\"6.4\" aria-hidden=\"true\"><span class=\"h4\">Aa</span><span class=\"body3\">PARAS NX<br>1 gram gold</span></div>\n  </div>\n  <div class=\"footer-outer\" id=\"footer-wrap\">\n<footer class=\"footer-box\">\n <svg style=\"position:absolute;width:0;height:0;\" aria-hidden=\"true\"><filter id=\"footer-goo\" color-interpolation-filters=\"sRGB\"><feGaussianBlur in=\"SourceGraphic\" stdDeviation=\"16\"/><feColorMatrix values=\"1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 30 -14\"/></filter></svg>\n <div class=\"footer-goo-bg\" aria-hidden=\"true\"><div class=\"footer-top-row\"><div id=\"footer-top-left\" class=\"footer-top-left\"></div><div class=\"footer-top-cut\"></div></div><div id=\"footer-body-bg\" class=\"footer-body-bg\"></div></div>\n <div id=\"footer-fluid-clip\" class=\"footer-fluid-clip\" aria-hidden=\"true\"></div>\n <div class=\"footer-top-btn-wrap\"><button type=\"button\" id=\"back-to-top\" aria-label=\"Back to top\" class=\"footer-top-btn group\"><span class=\"ink-blob\" style=\"background:#E07A98;width:300%;aspect-ratio:1;position:absolute;left:var(--x,50%);top:var(--y,50%);transform:translate(-50%,-50%) scale(0);border-radius:9999px;transition:transform 500ms cubic-bezier(0.65,0,0.35,1);\"></span><svg viewBox=\"0 0 24 24\" style=\"position:relative;width:1.5rem;height:1.5rem;transform:rotate(-90deg);\" aria-hidden=\"true\"><path d=\"M4 12h15M13 6l6 6-6 6\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg></button></div>\n <div class=\"footer-content\">\n  <div class=\"footer-grid\">\n   <div class=\"footer-col-brand\">\n    <h2 class=\"footer-reveal h4\">Got an occasion?<br><span class=\"text-orange\">Adorn it right.</span></h2>\n    <p class=\"footer-reveal\" style=\"margin-top:1rem;max-width:36ch;color:var(--grey-200);\">Curated 1-gram gold bridal sets, temple haars, and kemp bangles \u2014 dispatched from Begum Bazar across India.</p>\n    <div class=\"footer-reveal\" style=\"margin-top:2rem;display:flex;gap:.5rem;flex-wrap:wrap;\"><a href=\"#top\"  class=\"ink-btn ink-solid has-arrow body2 group\"><span class=\"ink-blob\" aria-hidden=\"true\"></span><span class=\"ink-label\"><span class=\"swap-wrap\"><span class=\"swap-a\">Browse collection</span><span class=\"swap-b\" aria-hidden=\"true\">Browse collection</span></span></span><span class=\"ink-chip\"><span class=\"ink-chip-arr out\"><svg viewBox=\"0 0 24 24\" style=\"width:1rem;height:1rem;\"><path d=\"M4 12h15M13 6l6 6-6 6\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg></span><span class=\"ink-chip-arr in\" aria-hidden=\"true\"><svg viewBox=\"0 0 24 24\" style=\"width:1rem;height:1rem;\"><path d=\"M4 12h15M13 6l6 6-6 6\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg></span></span></a><a href=\"https://wa.me/919515232063\"  class=\"ink-btn ink-outline has-arrow body2 group\"><span class=\"ink-blob\" aria-hidden=\"true\"></span><span class=\"ink-label\"><span class=\"swap-wrap\"><span class=\"swap-a\">Visit Store</span><span class=\"swap-b\" aria-hidden=\"true\">Visit Store</span></span></span><span class=\"ink-chip\"><span class=\"ink-chip-arr out\"><svg viewBox=\"0 0 24 24\" style=\"width:1rem;height:1rem;\"><path d=\"M4 12h15M13 6l6 6-6 6\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg></span><span class=\"ink-chip-arr in\" aria-hidden=\"true\"><svg viewBox=\"0 0 24 24\" style=\"width:1rem;height:1rem;\"><path d=\"M4 12h15M13 6l6 6-6 6\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg></span></span></a></div>\n   </div>\n   <div class=\"footer-col-navs\">\n    <nav><p class=\"footer-reveal body3\" style=\"letter-spacing:.2em;color:var(--grey-200)\">EXPLORE</p><ul>\n     <li class=\"footer-reveal\"><a href=\"#top\">Categories</a></li><li class=\"footer-reveal\"><a href=\"#top\">Bestsellers</a></li><li class=\"footer-reveal\"><a href=\"#top\">Styled Edits</a></li><li class=\"footer-reveal\"><a href=\"#top\">Our Story</a></li></ul></nav>\n    <nav><p class=\"footer-reveal body3\" style=\"letter-spacing:.2em;color:var(--grey-200)\">HELP</p><ul>\n     <li class=\"footer-reveal\"><a href=\"#footer-wrap\">Showroom</a></li><li class=\"footer-reveal\"><a href=\"#faq\">FAQ</a></li><li class=\"footer-reveal\"><a href=\"#footer-wrap\">Terms</a></li><li class=\"footer-reveal\"><a href=\"#footer-wrap\">Privacy</a></li></ul></nav>\n   </div>\n   <div class=\"footer-reveal footer-col-touch\">\n    <p class=\"body3\" style=\"letter-spacing:.2em;color:var(--grey-200)\">GET IN TOUCH</p>\n    <button type=\"button\" id=\"pnx-copy-email\" class=\"body2\" style=\"margin-top:1rem;border:1px solid rgba(255,255,255,.25);border-radius:9999px;padding:.75rem 1.25rem;\">hello@parasnx.com &nbsp;<span class=\"body3\">COPY</span></button>\n    <a href=\"https://wa.me/919515232063\" class=\"body2\" style=\"display:block;margin-top:1rem;border:1px solid rgba(255,255,255,.18);border-radius:1rem;padding:1rem 1.25rem;\">Need bridal pairing?<br><strong>Chat on WhatsApp \u2197</strong></a>\n   </div>\n  </div>\n  <div class=\"footer-reveal footer-bottom-bar body3\"><span>\u00a9 2026 PARAS NX. ALL RIGHTS RESERVED.</span><span>Terms &nbsp; Privacy</span></div>\n  <div class=\"footer-arc-wrap\" aria-hidden=\"true\"><svg viewBox=\"0 0 1200 260\" preserveAspectRatio=\"xMidYMax meet\" style=\"width:100%;height:auto;\"><defs><path id=\"footer-arc-path\" d=\"M -100 300 Q 600 -60 1300 300\" fill=\"none\"/></defs><text style=\"font-size:150px;font-weight:600;letter-spacing:.02em;fill:#FAF6F2;font-family:'Plus Jakarta Sans',sans-serif;\"><textPath id=\"footer-arc-text\" href=\"#footer-arc-path\" startOffset=\"50%\" text-anchor=\"middle\">PARAS NX</textPath></text></svg></div>\n </div>\n</footer>\n</div>\n</div></div></div>\n";
+<script>
+(function () {
+  const REDUCED_MOTION = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const HAS_FINE_POINTER = window.matchMedia("(pointer: fine)").matches;
+  const FAQS = [{"q": "Is this real gold?", "a": "It is 1-gram gold jewellery \u2014 a rich gold finish over a base metal, made to give the bridal look at a fraction of solid-gold price."}, {"q": "How do I order?", "a": "Message us on WhatsApp at 95152 32063 with the piece you like. We confirm availability, price and dispatch on chat."}, {"q": "How fast is insured pan-India shipping?", "a": "Orders are dispatched in a tamper-proof, insured box, usually within ~48 hours, and shipped across India."}, {"q": "Can I exchange a piece if it arrives damaged?", "a": "Yes \u2014 share an unboxing photo/video on WhatsApp and we arrange a simple exchange for damaged pieces."}, {"q": "How should I care for kemp and pearl finishes?", "a": "Keep pieces dry, wipe with a soft cloth after wear, and store them separately away from perfume and water."}, {"q": "Can I visit the showroom to try pieces before buying?", "a": "Yes, visit us in Begum Bazar, Hyderabad to see and try pieces in person before you buy."}];
+  const PNX_HTML = "<div id=\"pnx-nc\"><div id=\"light-stage\" style=\"position:relative;isolation:isolate;background:var(--background);clip-path:inset(0px);\">\n    <section id=\"faq\" class=\"faq-section\" aria-labelledby=\"faq-heading\">\n      <div class=\"faq-left\">\n        <span class=\"faq-rise faq-badge body3\">FAQ</span>\n        <h2 id=\"faq-heading\" class=\"faq-copy faq-heading h2\">Good<br>questions</h2>\n        <p class=\"faq-copy faq-blurb body2\">Everything shoppers ask before ordering. Still unsure? Message us on WhatsApp and a real stylist answers.</p>\n        <div class=\"faq-rise faq-cta-wrap\">\n          <a href=\"https://wa.me/919515232063\" class=\"ink-btn ink-dark has-arrow body2 group\">\n            <span class=\"ink-blob\" aria-hidden=\"true\"></span>\n            <span class=\"ink-label\"><span class=\"swap-wrap\"><span class=\"swap-a\">Ask a question</span><span class=\"swap-b\" aria-hidden=\"true\">Ask a question</span></span></span>\n            <span class=\"ink-chip\"><span class=\"ink-chip-arr out\"><svg viewBox=\"0 0 24 24\" style=\"width:1rem;height:1rem;\"><path d=\"M4 12h15M13 6l6 6-6 6\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg></span><span class=\"ink-chip-arr in\" aria-hidden=\"true\"><svg viewBox=\"0 0 24 24\" style=\"width:1rem;height:1rem;\"><path d=\"M4 12h15M13 6l6 6-6 6\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg></span></span>\n          </a>\n        </div>\n      </div>\n      <ul id=\"faq-list\" class=\"faq-list\"></ul>\n    </section>\n    </div>\n\n    <!-- Drop Section (Curved Transition + Dark Newsletter + Footer) -->\n    <section id=\"drop-section\">\n      <div class=\"drop-backdrop-ext\"></div>\n      <div id=\"drop-curve\" class=\"drop-curve\">\n        <div class=\"fluid-wrap\" data-fluid-palette=\"light\" data-fluid-sticky=\"false\"><div class=\"fluid-dots\"></div></div>\n      </div>\n      <div id=\"drop-badge\" class=\"drop-badge h4\">\n        <img src=\"./pnx-logo.png\" alt=\"Paras NX\">\n      </div>\n\n      <div class=\"drop-inner\">\n        <!-- Newsletter Desktop -->\n        <div class=\"nl-desktop\">\n          <div class=\"nl-stage-d\">\n            <div class=\"plx\" data-speed=\"0.04\" data-rotate=\"16\" style=\"pointer-events:none;position:absolute;inset:0;\"><div class=\"nl-ring-1\"></div></div>\n            <div class=\"plx\" data-speed=\"0.08\" data-rotate=\"-24\" style=\"pointer-events:none;position:absolute;inset:0;\"><div class=\"nl-ring-2\"></div></div>\n            <div id=\"nl-icons-d\"></div>\n\n            <div class=\"plx\" data-speed=\"0.096\" data-rotate=\"-4.8\" style=\"position:absolute;left:3%;top:38%;z-index:10;width:33vw;height:33vw;\">\n              <div class=\"notched-card\" data-cuts='[{\"side\":\"left\",\"at\":0.55,\"w\":0.16,\"h\":0.34}]' style=\"position:relative;width:100%;height:100%;transform:rotate(-6deg);background:var(--background);\">\n                <img src=\"./products/p1.jpg\" alt=\"Paras NX 1 gram gold jewellery\" style=\"width:100%;height:100%;object-fit:cover;\">\n              </div>\n            </div>\n\n            <div class=\"plx\" data-speed=\"0.064\" data-rotate=\"4\" style=\"position:absolute;left:56%;top:8%;z-index:10;width:38vw;height:38vw;\">\n              <div class=\"notched-card\" data-cuts='[{\"corner\":\"tr\",\"w\":0.24,\"h\":0.2},{\"corner\":\"bl\",\"w\":0.14,\"h\":0.19}]' style=\"position:relative;width:100%;height:100%;transform:rotate(4deg);background:var(--background);\">\n                <img src=\"./products/p4.jpg\" alt=\"Paras NX 1 gram gold jewellery\" style=\"width:100%;height:100%;object-fit:cover;\">\n              </div>\n            </div>\n\n            <div class=\"plx\" data-speed=\"0.16\" data-rotate=\"-2.4\" style=\"position:absolute;left:5%;top:13%;z-index:20;width:40vw;\">\n              <h2 class=\"h2\" style=\"text-transform:capitalize;color:var(--background);\">Fresh <span class=\"text-orange\">designs</span> in your inbox</h2>\n            </div>\n\n            <div class=\"plx\" data-speed=\"-0.02\" data-rotate=\"1.6\" style=\"position:absolute;left:17%;top:45%;z-index:30;width:31vw;\">\n              <div class=\"nl-glass-card\">\n                <h3 class=\"h6\">Join the Paras list</h3>\n                <p class=\"body3\" style=\"margin-top:0.8vw;text-align:justify;opacity:0.8;\">One short message when a new bridal, temple or kemp design lands, with live photos and launch prices. Nothing else, and leaving takes one tap.</p>\n                <form class=\"nl-form\" style=\"margin-top:1.6vw;\" novalidate>\n                  <div class=\"nl-input-shell\">\n                    <svg viewBox=\"0 0 24 24\" style=\"width:1.1vw;height:1.1vw;flex-shrink:0;color:rgba(250,246,242,0.4);\" aria-hidden=\"true\"><rect x=\"3\" y=\"5\" width=\"18\" height=\"14\" rx=\"3\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\"/><path d=\"m4 7 8 6 8-6\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg>\n                    <input type=\"email\" aria-label=\"Email address\" required placeholder=\"name@email.com\" class=\"nl-input\">\n                    <button type=\"submit\" aria-label=\"Subscribe\" class=\"nl-submit-btn\">\n                      <span class=\"nl-submit-blob\"></span>\n                      <span class=\"nl-submit-icon\" style=\"position:relative;display:flex;\"><svg viewBox=\"0 0 24 24\" style=\"width:1.1vw;height:1.1vw;\" aria-hidden=\"true\"><path d=\"M4 12h15M13 6l6 6-6 6\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg></span>\n                    </button>\n                  </div>\n                  <p aria-live=\"polite\" class=\"nl-status font-mono body3\" style=\"margin-top:0.7vw;min-height:1vw;padding-left:1.2vw;color:rgba(250,246,242,0.5);\"></p>\n                </form>\n              </div>\n            </div>\n\n            <div class=\"plx\" data-speed=\"0.24\" data-rotate=\"6.4\" aria-hidden=\"true\" style=\"position:absolute;left:39%;top:69%;z-index:20;width:15vw;\">\n              <div class=\"nl-type-card\">\n                <div style=\"display:flex;align-items:flex-end;justify-content:space-between;\">\n                  <span class=\"h4\">Aa</span>\n                  <div style=\"text-align:right;\">\n                    <p class=\"body3\">Plus Jakarta Sans</p>\n                    <p class=\"font-mono body3\" style=\"color:rgba(250,246,242,0.5);\">medium \u00b7 64 / 72</p>\n                  </div>\n                </div>\n                <div style=\"margin-top:0.8vw;display:flex;align-items:center;gap:0.4vw;border-top:1px solid rgba(250,246,242,0.1);padding-top:0.8vw;\">\n                  <span style=\"width:1vw;height:1vw;border-radius:9999px;border:1px solid rgba(250,246,242,0.2);background:var(--orange);\"></span>\n                  <span style=\"width:1vw;height:1vw;border-radius:9999px;border:1px solid rgba(250,246,242,0.2);background:var(--purple);\"></span>\n                  <span style=\"width:1vw;height:1vw;border-radius:9999px;border:1px solid rgba(250,246,242,0.2);background:var(--background);\"></span>\n                  <span style=\"width:1vw;height:1vw;border-radius:9999px;border:1px solid rgba(250,246,242,0.2);background:#C9A227;\"></span>\n                  <span class=\"font-mono body3\" style=\"margin-left:auto;color:rgba(250,246,242,0.5);\">#5B1226</span>\n                </div>\n              </div>\n            </div>\n\n            <div class=\"plx\" data-speed=\"0.28\" data-rotate=\"-9.6\" style=\"pointer-events:none;position:absolute;left:80%;top:74%;width:16vw;\">\n              <svg aria-hidden=\"true\" viewBox=\"0 0 200 140\" style=\"width:100%;\">\n                <g fill=\"none\" stroke=\"currentColor\" vector-effect=\"non-scaling-stroke\">\n                  <path d=\"M10 120 C 80 120, 110 20, 190 20\" stroke-width=\"1.5\" style=\"color:rgba(250,246,242,0.6);\"/>\n                  <path d=\"M10 120 L80 120 M190 20 L120 20\" stroke-width=\"1\" style=\"color:rgba(250,246,242,0.3);\"/>\n                </g>\n                <circle cx=\"80\" cy=\"120\" r=\"3\" fill=\"#161013\" stroke=\"rgba(250,246,242,0.5)\"/>\n                <circle cx=\"120\" cy=\"20\" r=\"3\" fill=\"#161013\" stroke=\"rgba(250,246,242,0.5)\"/>\n                <rect x=\"5\" y=\"115\" width=\"10\" height=\"10\" fill=\"#161013\" stroke=\"rgba(250,246,242,0.7)\"/>\n                <rect x=\"185\" y=\"15\" width=\"10\" height=\"10\" fill=\"#C9A227\" stroke=\"#fff\"/>\n              </svg>\n            </div>\n\n            <div class=\"plx\" data-speed=\"0.2\" data-rotate=\"3.2\" style=\"position:absolute;left:7%;top:93%;\">\n              <p class=\"font-mono body3\" style=\"text-transform:uppercase;color:rgba(250,246,242,0.7);\">No spam,<br>only new designs</p>\n            </div>\n          </div>\n        </div>\n\n        <!-- Newsletter Tablet & Mobile -->\n        <div class=\"nl-mobile\">\n          <div class=\"nl-stage-m\">\n            <div class=\"plx\" data-speed=\"0.04\" data-rotate=\"16\" style=\"pointer-events:none;position:absolute;inset:0;\"><div class=\"nl-m-ring-1\"></div></div>\n            <div class=\"plx\" data-speed=\"0.08\" data-rotate=\"-24\" style=\"pointer-events:none;position:absolute;inset:0;\"><div class=\"nl-m-ring-2\"></div></div>\n            <div id=\"nl-icons-m\"></div>\n\n            <div class=\"plx nl-m-title-wrap\" data-speed=\"0.12\" data-rotate=\"-1.5\">\n              <h2 class=\"nl-m-title\">Fresh <span class=\"text-orange\">designs</span> in your inbox</h2>\n            </div>\n\n            <div class=\"plx nl-m-bezier\" data-speed=\"0.16\" data-rotate=\"-5\">\n              <svg aria-hidden=\"true\" viewBox=\"0 0 200 140\" style=\"width:100%;\">\n                <g fill=\"none\" stroke=\"currentColor\" vector-effect=\"non-scaling-stroke\">\n                  <path d=\"M10 120 C 80 120, 110 20, 190 20\" stroke-width=\"1.5\" style=\"color:rgba(250,246,242,0.6);\"/>\n                  <path d=\"M10 120 L80 120 M190 20 L120 20\" stroke-width=\"1\" style=\"color:rgba(250,246,242,0.3);\"/>\n                </g>\n                <circle cx=\"80\" cy=\"120\" r=\"3\" fill=\"#161013\" stroke=\"rgba(250,246,242,0.5)\"/>\n                <circle cx=\"120\" cy=\"20\" r=\"3\" fill=\"#161013\" stroke=\"rgba(250,246,242,0.5)\"/>\n                <rect x=\"5\" y=\"115\" width=\"10\" height=\"10\" fill=\"#161013\" stroke=\"rgba(250,246,242,0.7)\"/>\n                <rect x=\"185\" y=\"15\" width=\"10\" height=\"10\" fill=\"#C9A227\" stroke=\"#fff\"/>\n              </svg>\n            </div>\n\n            <div class=\"plx nl-m-fig\" data-speed=\"0.07\" data-rotate=\"4\">\n              <div class=\"notched-card\" data-cuts='[{\"corner\":\"tr\",\"w\":0.24,\"h\":0.2},{\"corner\":\"bl\",\"w\":0.14,\"h\":0.19}]' style=\"position:relative;width:100%;height:100%;transform:rotate(4deg);background:var(--background);\">\n                <img src=\"./products/p4.jpg\" alt=\"Paras NX 1 gram gold jewellery\" style=\"width:100%;height:100%;object-fit:cover;\">\n              </div>\n            </div>\n\n            <div class=\"plx nl-m-card-wrap\" data-speed=\"-0.02\" data-rotate=\"1\">\n              <div class=\"nl-m-card\">\n                <h3 class=\"nl-m-card-h\">Join the Paras list</h3>\n                <p class=\"nl-m-card-p\">One short message when a new bridal, temple or kemp design lands, with live photos and launch prices. Nothing else, and leaving takes one tap.</p>\n                <form class=\"nl-form nl-m-form\" novalidate>\n                  <div class=\"nl-input-shell\">\n                    <svg viewBox=\"0 0 24 24\" class=\"nl-m-svg-sm\" style=\"flex-shrink:0;color:rgba(250,246,242,0.4);\" aria-hidden=\"true\"><rect x=\"3\" y=\"5\" width=\"18\" height=\"14\" rx=\"3\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\"/><path d=\"m4 7 8 6 8-6\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg>\n                    <input type=\"email\" aria-label=\"Email address\" required placeholder=\"name@email.com\" class=\"nl-input\">\n                    <button type=\"submit\" aria-label=\"Subscribe\" class=\"nl-submit-btn\">\n                      <span class=\"nl-submit-blob\"></span>\n                      <span class=\"nl-submit-icon\" style=\"position:relative;display:flex;\"><svg viewBox=\"0 0 24 24\" class=\"nl-m-svg-sm\" aria-hidden=\"true\"><path d=\"M4 12h15M13 6l6 6-6 6\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg></span>\n                    </button>\n                  </div>\n                  <p aria-live=\"polite\" class=\"nl-status font-mono nl-m-status\"></p>\n                </form>\n              </div>\n            </div>\n\n            <div class=\"plx nl-m-star\" data-speed=\"0.09\" data-rotate=\"-5\">\n              <div class=\"notched-card\" data-cuts='[{\"side\":\"left\",\"at\":0.55,\"w\":0.16,\"h\":0.34}]' style=\"position:relative;width:100%;height:100%;transform:rotate(-6deg);background:var(--background);\">\n                <img src=\"./products/p1.jpg\" alt=\"Paras NX 1 gram gold jewellery\" style=\"width:100%;height:100%;object-fit:cover;\">\n              </div>\n            </div>\n\n            <div class=\"plx nl-m-type-wrap\" data-speed=\"0.18\" data-rotate=\"4\" aria-hidden=\"true\">\n              <div class=\"nl-m-type\">\n                <div style=\"display:flex;align-items:flex-end;justify-content:space-between;\">\n                  <span class=\"nl-m-type-aa\">Aa</span>\n                  <div style=\"text-align:right;\">\n                    <p class=\"nl-m-type-name\">Plus Jakarta Sans</p>\n                    <p class=\"font-mono nl-m-type-meta\">medium \u00b7 64/72</p>\n                  </div>\n                </div>\n                <div class=\"nl-m-type-swatches\">\n                  <span class=\"nl-m-swatch\" style=\"background:var(--orange);\"></span>\n                  <span class=\"nl-m-swatch\" style=\"background:var(--purple);\"></span>\n                  <span class=\"nl-m-swatch\" style=\"background:var(--background);\"></span>\n                  <span class=\"nl-m-swatch\" style=\"background:#C9A227;\"></span>\n                  <span class=\"font-mono nl-m-type-meta\" style=\"margin-left:auto;\">#5B1226</span>\n                </div>\n              </div>\n            </div>\n\n            <div class=\"plx nl-m-nospam-wrap\" data-speed=\"0.15\" data-rotate=\"1.5\">\n              <p class=\"font-mono nl-m-nospam\">No spam,<br>only new designs</p>\n            </div>\n          </div>\n        </div>\n\n        <!-- Footer -->\n        <div id=\"footer-wrap\" class=\"footer-outer\">\n          <footer class=\"footer-box\">\n            <svg style=\"position:absolute;width:0;height:0;\" aria-hidden=\"true\">\n              <filter id=\"footer-goo\" color-interpolation-filters=\"sRGB\">\n                <feGaussianBlur in=\"SourceGraphic\" stdDeviation=\"16\"/>\n                <feColorMatrix values=\"1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 30 -14\"/>\n              </filter>\n            </svg>\n            <div class=\"footer-goo-bg\" aria-hidden=\"true\">\n              <div class=\"footer-top-row\">\n                <div id=\"footer-top-left\" class=\"footer-top-left\"></div>\n                <div class=\"footer-top-cut\"></div>\n              </div>\n              <div id=\"footer-body-bg\" class=\"footer-body-bg\"></div>\n            </div>\n            <div id=\"footer-fluid-clip\" class=\"footer-fluid-clip\" aria-hidden=\"true\">\n              <div class=\"fluid-wrap\" data-fluid-palette=\"dark\" data-fluid-sticky=\"false\"><div class=\"fluid-dots dark\"></div></div>\n            </div>\n            <div class=\"footer-top-btn-wrap\">\n              <button type=\"button\" id=\"back-to-top\" aria-label=\"Back to top\" class=\"footer-top-btn group\">\n                <span class=\"ink-blob\" style=\"background:var(--orange);width:300%;aspect-ratio:1;position:absolute;left:var(--x,50%);top:var(--y,50%);transform:translate(-50%,-50%) scale(0);border-radius:9999px;transition:transform 500ms cubic-bezier(0.65,0,0.35,1);\"></span>\n                <svg viewBox=\"0 0 24 24\" style=\"position:relative;width:1.5rem;height:1.5rem;transform:rotate(-90deg);\" aria-hidden=\"true\"><path d=\"M4 12h15M13 6l6 6-6 6\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg>\n              </button>\n            </div>\n\n            <div class=\"footer-content\">\n              <div class=\"footer-grid\">\n                <div class=\"footer-col-brand\">\n                  <h2 class=\"footer-reveal h4\">Got an occasion?<br><span class=\"text-orange\">Adorn it right.</span></h2>\n                  <p class=\"footer-reveal\" style=\"margin-top:1rem;max-width:36ch;color:var(--grey-200);\">Curated 1-gram gold bridal sets, temple haars, and kemp bangles \u2014 dispatched from Begum Bazar across India.</p>\n                  <div class=\"footer-reveal\" style=\"margin-top:2rem;display:flex;align-items:center;gap:0.5rem;flex-wrap:wrap;\">\n                    <a href=\"#top\" class=\"ink-btn ink-solid has-arrow body2 group\">\n                      <span class=\"ink-blob\" aria-hidden=\"true\"></span>\n                      <span class=\"ink-label\"><span class=\"swap-wrap\"><span class=\"swap-a\">Browse collection</span><span class=\"swap-b\" aria-hidden=\"true\">Browse collection</span></span></span>\n                      <span class=\"ink-chip\"><span class=\"ink-chip-arr out\"><svg viewBox=\"0 0 24 24\" style=\"width:1rem;height:1rem;\"><path d=\"M4 12h15M13 6l6 6-6 6\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg></span><span class=\"ink-chip-arr in\" aria-hidden=\"true\"><svg viewBox=\"0 0 24 24\" style=\"width:1rem;height:1rem;\"><path d=\"M4 12h15M13 6l6 6-6 6\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg></span></span>\n                    </a>\n                    <a href=\"https://wa.me/919515232063\" class=\"ink-btn ink-outline body2 group\">\n                      <span class=\"ink-blob\" aria-hidden=\"true\"></span>\n                      <span class=\"ink-label\"><span class=\"swap-wrap\"><span class=\"swap-a\">Visit store</span><span class=\"swap-b\" aria-hidden=\"true\">Visit store</span></span></span>\n                    </a>\n                  </div>\n                </div>\n\n                <div class=\"footer-col-navs\">\n                  <nav aria-label=\"Explore\" class=\"footer-reveal\" style=\"display:flex;flex-direction:column;align-items:flex-start;text-align:left;\">\n                    <h3 class=\"p\" style=\"font-weight:500;\">Explore</h3>\n                    <ul style=\"margin-top:1.25rem;display:flex;flex-direction:column;align-items:flex-start;gap:0.5rem;\">\n                      <li><a href=\"#top\" class=\"group\" style=\"display:flex;align-items:center;gap:0.5rem;color:var(--grey-200);transition:color 300ms;\"><span class=\"swap-wrap\"><span class=\"swap-a\">All jewellery</span><span class=\"swap-b\" aria-hidden=\"true\" style=\"color:var(--background);\">All jewellery</span></span></a></li>\n                      <li><a href=\"#faq\" class=\"group\" style=\"display:flex;align-items:center;gap:0.5rem;color:var(--grey-200);transition:color 300ms;\"><span class=\"swap-wrap\"><span class=\"swap-a\">Private viewing</span><span class=\"swap-b\" aria-hidden=\"true\" style=\"color:var(--background);\">Private viewing</span></span><span class=\"soon-badge body3\">Soon</span></a></li>\n                      <li><a href=\"#top\" class=\"group\" style=\"display:flex;align-items:center;gap:0.5rem;color:var(--grey-200);transition:color 300ms;\"><span class=\"swap-wrap\"><span class=\"swap-a\">Bestsellers</span><span class=\"swap-b\" aria-hidden=\"true\" style=\"color:var(--background);\">Bestsellers</span></span></a></li>\n                    </ul>\n                  </nav>\n                  <nav aria-label=\"Help\" class=\"footer-reveal\" style=\"display:flex;flex-direction:column;align-items:flex-start;text-align:left;\">\n                    <h3 class=\"p\" style=\"font-weight:500;\">Help</h3>\n                    <ul style=\"margin-top:1.25rem;display:flex;flex-direction:column;align-items:flex-start;gap:0.5rem;\">\n                      <li><a href=\"#faq\" class=\"group\" style=\"display:flex;align-items:center;gap:0.5rem;color:var(--grey-200);transition:color 300ms;\"><span class=\"swap-wrap\"><span class=\"swap-a\">Orders &amp; delivery</span><span class=\"swap-b\" aria-hidden=\"true\" style=\"color:var(--background);\">Orders &amp; delivery</span></span></a></li>\n                      <li><a href=\"#footer-wrap\" class=\"group\" style=\"display:flex;align-items:center;gap:0.5rem;color:var(--grey-200);transition:color 300ms;\"><span class=\"swap-wrap\"><span class=\"swap-a\">Showroom visit</span><span class=\"swap-b\" aria-hidden=\"true\" style=\"color:var(--background);\">Showroom visit</span></span></a></li>\n                      <li><a href=\"https://wa.me/919515232063\" class=\"group\" style=\"display:flex;align-items:center;gap:0.5rem;color:var(--grey-200);transition:color 300ms;\"><span class=\"swap-wrap\"><span class=\"swap-a\">WhatsApp us</span><span class=\"swap-b\" aria-hidden=\"true\" style=\"color:var(--background);\">WhatsApp us</span></span></a></li>\n                    </ul>\n                  </nav>\n                </div>\n\n                <div class=\"footer-reveal footer-col-touch\">\n                  <h3 class=\"p\" style=\"font-weight:500;\">Get in touch</h3>\n                  <div style=\"margin-top:1.25rem;display:flex;flex-direction:column;align-items:flex-start;gap:1rem;\">\n                    <button type=\"button\" id=\"copy-email-btn\" class=\"group\" style=\"display:flex;width:fit-content;align-items:center;gap:0.5rem;text-align:left;\">\n                      <span style=\"color:var(--grey-200);transition:color 300ms;\">hello@parasnx.com</span>\n                      <span id=\"copy-email-badge\" class=\"font-mono body3\" style=\"border-radius:9999px;padding:0.125rem 0.5rem;text-transform:uppercase;background:var(--grey-600);color:var(--background);transition:background-color 300ms,color 300ms;\">Copy</span>\n                    </button>\n                    <a href=\"https://wa.me/919515232063\" class=\"footer-project-card group\">\n                      <span style=\"text-align:left;\">\n                        <span class=\"body3\" style=\"display:block;color:var(--grey-200);\">Need bridal pairing?</span>\n                        <span style=\"display:block;margin-top:0.125rem;font-weight:500;\"><span class=\"swap-wrap\"><span class=\"swap-a\">Chat on WhatsApp</span><span class=\"swap-b\" aria-hidden=\"true\">Chat on WhatsApp</span></span></span>\n                      </span>\n                      <span style=\"position:relative;display:flex;width:2.5rem;height:2.5rem;flex-shrink:0;align-items:center;justify-content:center;overflow:hidden;border-radius:9999px;background:var(--background);color:var(--orange);\">\n                        <svg viewBox=\"0 0 24 24\" style=\"width:1rem;height:1rem;transform:rotate(-45deg);\"><path d=\"M4 12h15M13 6l6 6-6 6\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg>\n                      </span>\n                    </a>\n                  </div>\n                  <ul style=\"margin-top:1.5rem;display:flex;gap:0.5rem;align-items:center;\">\n                    <li><a href=\"https://wa.me/919515232063\" target=\"_blank\" rel=\"noreferrer\" aria-label=\"Paras NX on WhatsApp\" style=\"display:flex;width:2.75rem;height:2.75rem;align-items:center;justify-content:center;border-radius:9999px;background:var(--grey-600);color:var(--background);\"><svg viewBox=\"0 0 24 24\" style=\"width:1.125rem;height:1.125rem;\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M21 11.5a8.5 8.5 0 0 1-12.4 7.5L3 21l2-5.4A8.5 8.5 0 1 1 21 11.5Z\"/><path d=\"M9 9.5c.5 2.5 3 5 5.5 5.5l1.5-1.5 2.5 1c-.5 1.5-1.5 2-3 1.8C10.5 15.5 8 13 7.7 8c-.2-1.5.3-2.5 1.8-3l1 2.5L9 9.5Z\"/></svg></a></li>\n                    <li><a href=\"tel:+919515232063\" aria-label=\"Call Paras NX\" style=\"display:flex;width:2.75rem;height:2.75rem;align-items:center;justify-content:center;border-radius:9999px;background:var(--grey-600);color:var(--background);\"><svg viewBox=\"0 0 24 24\" style=\"width:1.125rem;height:1.125rem;\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M5 4h4l2 5-2.5 1.5a12 12 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2Z\"/></svg></a></li>\n                    <li><a href=\"mailto:hello@parasnx.com\" aria-label=\"Email Paras NX\" style=\"display:flex;width:2.75rem;height:2.75rem;align-items:center;justify-content:center;border-radius:9999px;background:var(--grey-600);color:var(--background);\"><svg viewBox=\"0 0 24 24\" style=\"width:1.125rem;height:1.125rem;\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><rect x=\"3\" y=\"5\" width=\"18\" height=\"14\" rx=\"3\"/><path d=\"m4 7 8 6 8-6\"/></svg></a></li>\n                  </ul>\n                </div>\n              </div>\n\n              <div class=\"footer-reveal footer-bottom-bar body3\">\n                <span>\u00a9 2026 Paras NX. All rights reserved.</span>\n                <div style=\"display:flex;align-items:center;gap:1.5rem;flex-wrap:wrap;\">\n                  <a href=\"#faq\">Terms</a>\n                  <a href=\"#faq\">Privacy</a>\n                  <a href=\"#faq\">Exchange</a>\n                  <a href=\"#faq\">Shipping</a>\n                </div>\n              </div>\n            </div>\n\n            <div class=\"footer-arc-wrap\">\n              <svg viewBox=\"0 150 1000 200\" style=\"display:block;width:100%;\" aria-label=\"Paras NX\" role=\"img\">\n                <path id=\"footer-arc-path\" d=\"M -400 544 A 2000 2000 0 0 1 1400 544\" fill=\"none\"/>\n                <text fill=\"var(--background)\" font-size=\"190\" font-weight=\"600\" text-anchor=\"middle\" style=\"font-family:var(--font-sans);\">\n                  <textPath id=\"footer-arc-text\" href=\"#footer-arc-path\" startOffset=\"50%\">PARAS NX</textPath>\n                </text>\n              </svg>\n            </div>\n          </footer>\n        </div>\n      </div>\n    </section></div>";
+  function build() {
+    if (document.getElementById("pnx-nc")) return true;
+    const foot = document.querySelector("#root footer");
+    const heads = [...document.querySelectorAll("#root h1,#root h2")];
+    const gh = heads.find((h) => /GOOD/i.test(h.textContent) && /QUESTIONS/i.test(h.textContent));
+    if (!foot || !gh) return false;
+    let faqSec = gh;
+    while (faqSec && faqSec.tagName !== "SECTION") faqSec = faqSec.parentElement;
+    if (!faqSec) return false;
+    const wrap = document.createElement("div");
+    wrap.innerHTML = PNX_HTML;
+    const node = wrap.firstElementChild;
+    faqSec.parentNode.insertBefore(node, faqSec);
+    faqSec.style.display = "none";
+    foot.style.display = "none";
+    const root = node;
+    // Ink button cursor coordinates
+    root.querySelectorAll(".ink-btn, .nl-submit-btn, .footer-top-btn").forEach((el) => {
+      const updateXY = (e) => {
+        const r = el.getBoundingClientRect();
+        el.style.setProperty("--x", (e.clientX - r.left) + "px");
+        el.style.setProperty("--y", (e.clientY - r.top) + "px");
+      };
+      el.addEventListener("mouseenter", updateXY);
+      el.addEventListener("mouseleave", updateXY);
+    });
+    // FAQ Items
+    const faqList = root.querySelector("#faq-list");
+    let openFaq = 0;
+    FAQS.forEach((item, idx) => {
+      const num = String(idx + 1).padStart(2, "0");
+      const li = document.createElement("li");
+      li.className = "faq-item" + (idx === 0 ? " is-open" : "");
+      li.innerHTML = `
+        <span aria-hidden="true" class="faq-watermark h2">${num}</span>
+        <h3 class="h6">
+          <button type="button" class="faq-btn" aria-expanded="${idx === 0 ? "true" : "false"}" aria-controls="faq-ans-${idx}">
+            <span class="faq-num body2">${num}</span>
+            <span class="faq-q-col">
+              <span class="faq-q-text">${item.q}</span>
+              <div id="faq-ans-${idx}" role="region" class="faq-ans-grid">
+                <div class="faq-ans-inner">
+                  <p class="faq-ans-box body2">${item.a}</p>
+                </div>
+              </div>
+            </span>
+          </button>
+        </h3>
+      `;
+      const btn = li.querySelector("button");
+      btn.addEventListener("click", () => {
+        const wasOpen = openFaq === idx;
+        openFaq = wasOpen ? -1 : idx;
+        Array.from(faqList.children).forEach((el, j) => {
+          const isOp = openFaq === j;
+          el.classList.toggle("is-open", isOp);
+          el.querySelector("button").setAttribute("aria-expanded", String(isOp));
+        });
+      });
+      faqList.appendChild(li);
+    });
+    // Newsletter Icon Tiles
+    const NL_ICONS_D = [
+      { icon: {"title": "Ring", "path": "<circle cx=\"12\" cy=\"15\" r=\"6\"/><path d=\"M9 6l3-3 3 3-3 3z\"/>"}, left: 4, top: 6, size: 6, tilt: -6, speed: 0.2, spin: -9.6 },
+      { icon: {"title": "Necklace", "path": "<path d=\"M4 4c1 7 4 11 8 11s7-4 8-11\"/><path d=\"M12 15l-2.5 4h5z\"/>"}, left: 33, top: 4, size: 5.2, tilt: -8, speed: 0.25, spin: 14.4 },
+      { icon: {"title": "Bangle", "path": "<circle cx=\"12\" cy=\"12\" r=\"8\"/><circle cx=\"12\" cy=\"12\" r=\"5\"/>"}, left: 49, top: 8, size: 6.2, tilt: 6, speed: 0.144, spin: -8 },
+      { icon: {"title": "Earring", "path": "<path d=\"M12 3a3 3 0 0 1 3 3\"/><path d=\"M12 6v3\"/><path d=\"M12 9l-3.5 6a3.8 3.8 0 0 0 7 0z\"/>"}, left: 27, top: 92, size: 4.4, tilt: -4, speed: 0.28, spin: 12.8 },
+      { icon: {"title": "Temple haar", "path": "<path d=\"M3 5c1.5 8 5 13 9 13s7.5-5 9-13\"/><path d=\"M6 5c1 5 3 8 6 8s5-3 6-8\"/>"}, left: 57, top: 92, size: 6.4, tilt: 10, speed: 0.176, spin: -11.2 },
+      { icon: {"title": "Kemp stone", "path": "<path d=\"M7 4h10l3 5-8 11L4 9z\"/><path d=\"M4 9h16M12 20L8.5 9l2-5M12 20l3.5-11-2-5\"/>"}, left: 72, top: 82, size: 7.6, tilt: -6, speed: 0.12, spin: 8 }
+    ];
+    const nlIconsD = root.querySelector("#nl-icons-d");
+    NL_ICONS_D.forEach((it) => {
+      const el = document.createElement("div");
+      el.className = "plx";
+      el.dataset.speed = it.speed;
+      el.dataset.rotate = it.spin;
+      el.style.cssText = `position:absolute;z-index:20;left:${it.left}%;top:${it.top}%;`;
+      el.innerHTML = `<div class="nl-icon-tile" style="width:${it.size}vw;height:${it.size}vw;rotate:${it.tilt}deg;"><svg viewBox="0 0 24 24" style="width:56%;height:56%;" role="img" aria-label="${it.icon.title}">${it.icon.path}</svg></div>`;
+      nlIconsD.appendChild(el);
+    });
 
-(function(){
-const FAQS=[
-{q:"Is this real gold?",a:"It is 1-gram gold jewellery — a rich gold finish over a base metal, made to give the bridal look at a fraction of solid-gold price."},
-{q:"How do I order?",a:"Message us on WhatsApp at 95152 32063 with the piece you like. We confirm availability, price and dispatch on chat."},
-{q:"How fast is insured pan-India shipping?",a:"Orders are dispatched in a tamper-proof, insured box, usually within ~48 hours, and shipped across India."},
-{q:"Can I exchange a piece if it arrives damaged?",a:"Yes — share an unboxing photo/video on WhatsApp and we arrange a simple exchange for damaged pieces."},
-{q:"How should I care for kemp and pearl finishes?",a:"Keep pieces dry, wipe with a soft cloth after wear, and store them separately away from perfume and water."},
-{q:"Can I visit the showroom to try pieces before buying?",a:"Yes, visit us in Begum Bazar, Hyderabad to see and try pieces in person before you buy."}];
-function build(){
- if(document.getElementById('pnx-nc'))return true;
- const foot=document.querySelector('#root footer');
- const heads=[...document.querySelectorAll('#root h1,#root h2')];
- const gh=heads.find(h=>/GOOD/i.test(h.textContent)&&/QUESTIONS/i.test(h.textContent));
- if(!foot||!gh)return false;
- let faqSec=gh; while(faqSec&&faqSec.tagName!=='SECTION')faqSec=faqSec.parentElement;
- if(!faqSec)return false;
- const wrap=document.createElement('div'); wrap.innerHTML=PNX_HTML;
- const node=wrap.firstElementChild;
- faqSec.parentNode.insertBefore(node,faqSec);
- faqSec.style.display='none'; foot.style.display='none';
- // FAQ render — clone template verbatim
- const faqList=document.getElementById("faq-list"); let openFaq=0;
- FAQS.forEach((item,idx)=>{const num=String(idx+1).padStart(2,"0");const li=document.createElement("li");
-  li.className="faq-item"+(idx===0?" is-open":"");
-  li.innerHTML=`<span aria-hidden="true" class="faq-watermark h2">${num}</span><h3 class="h6"><button type="button" class="faq-btn" aria-expanded="${idx===0}" aria-controls="faq-ans-${idx}"><span class="faq-num body2">${num}</span><span class="faq-q-col"><span class="faq-q-text">${item.q}</span><div id="faq-ans-${idx}" role="region" class="faq-ans-grid"><div class="faq-ans-inner"><p class="faq-ans-box body2">${item.a}</p></div></div></span></button></h3>`;
-  li.querySelector("button").addEventListener("click",()=>{const was=openFaq===idx;openFaq=was?-1:idx;
-   [...faqList.children].forEach((el,j)=>{el.classList.toggle("is-open",openFaq===j);el.querySelector("button").setAttribute("aria-expanded",String(openFaq===j));});});
-  faqList.appendChild(li);});
- // Ink button cursor coords — clone
- document.querySelectorAll("#pnx-nc .ink-btn, #pnx-nc .footer-top-btn").forEach(el=>{
-  const u=e=>{const r=el.getBoundingClientRect();el.style.setProperty("--x",(e.clientX-r.left)+"px");el.style.setProperty("--y",(e.clientY-r.top)+"px");};
-  el.addEventListener("mouseenter",u);el.addEventListener("mouseleave",u);});
- document.getElementById('back-to-top').addEventListener('click',()=>window.scrollTo({top:0,behavior:'smooth'}));
- document.getElementById('pnx-copy-email').addEventListener('click',e=>{navigator.clipboard&&navigator.clipboard.writeText('hello@parasnx.com');e.currentTarget.innerHTML='Copied ✓';});
- // Drop-curve clip-path scrub — clone renderDropCurve verbatim, scroll-driven without GSAP
- const dropSection=document.getElementById("drop-section"),dropCurve=document.getElementById("drop-curve"),dropBadge=document.getElementById("drop-badge");
- const dropVal={value:0};
- const renderDropCurve=()=>{const cx=dropSection.clientWidth/2;const isMob=innerWidth<768,isTab=innerWidth<1025;
-  const r=isMob?50:isTab?65:80;const y=-r+dropVal.value*(2.4*r);const wing=0.75*r+dropVal.value*r;
-  dropCurve.style.clipPath=`path("M ${cx-r-wing} 198 L ${cx-r-wing} 200 C ${cx-r-0.2*wing} 200 ${cx-r} ${200+y-0.6*r} ${cx-r} ${200+y} A ${r} ${r} 0 0 0 ${cx+r} ${200+y} C ${cx+r} ${200+y-0.6*r} ${cx+r+0.2*wing} 200 ${cx+r+wing} 200 L ${cx+r+wing} 198 Z")`;
-  dropBadge.style.transform=`translate(-50%,-50%) translateY(${y}px) scale(${dropVal.value})`;};
- const ease=t=>1-Math.pow(1-t,2);
- function onScroll(){const r=dropSection.getBoundingClientRect();
-  const p=Math.min(1,Math.max(0,(innerHeight*1.25-r.top)/(innerHeight*0.95)));
-  dropVal.value=ease(p);renderDropCurve();
-  // footer arc scrub clone: startOffset 66% -> 50%
-  const fr=document.getElementById('footer-wrap').getBoundingClientRect();
-  const fp=Math.min(1,Math.max(0,(innerHeight-fr.top)/(fr.height)));
-  const at=document.getElementById('footer-arc-text'); if(at)at.setAttribute('startOffset',(66-16*fp)+'%');}
- addEventListener('scroll',onScroll,{passive:true});addEventListener('resize',onScroll);onScroll();
- // Footer clip — clone updateFooterClip verbatim
- const footerClip=document.getElementById("footer-fluid-clip"),fTopLeft=document.getElementById("footer-top-left"),fBodyBg=document.getElementById("footer-body-bg");
- function updateFooterClip(){const fr=footerClip.getBoundingClientRect(),tr=fTopLeft.getBoundingClientRect();
-  const csT=getComputedStyle(fTopLeft),csB=getComputedStyle(fBodyBg);
-  const w=fr.width,h=fr.height,x=tr.right-fr.left,y=tr.bottom-fr.top;
-  const rTL=parseFloat(csT.borderTopLeftRadius),rTR=parseFloat(csT.borderTopRightRadius);
-  const rBR=Math.min(parseFloat(csB.borderTopRightRadius),(w-x)/2),rBot=parseFloat(csB.borderBottomLeftRadius);
-  const notch=Math.max(0,Math.min(28,y-rTR,w-x-rBR));
-  footerClip.style.clipPath=`path("M0 ${rTL}A${rTL} ${rTL} 0 0 1 ${rTL} 0H${x-rTR}A${rTR} ${rTR} 0 0 1 ${x} ${rTR}V${y-notch}A${notch} ${notch} 0 0 0 ${x+notch} ${y}H${w-rBR}A${rBR} ${rBR} 0 0 1 ${w} ${y+rBR}V${h-rBot}A${rBot} ${rBot} 0 0 1 ${w-rBot} ${h}H${rBot}A${rBot} ${rBot} 0 0 1 0 ${h-rBot}Z")`;}
- new ResizeObserver(updateFooterClip).observe(footerClip);updateFooterClip();
+    const NL_ICONS_M = [
+      { icon: {"title": "Necklace", "path": "<path d=\"M4 4c1 7 4 11 8 11s7-4 8-11\"/><path d=\"M12 15l-2.5 4h5z\"/>"}, tablet: { left: 8, top: 5, size: 6 }, mobile: { left: 6, top: 4, size: 10 }, tilt: -8, speed: 0.16, spin: 10 },
+      { icon: {"title": "Ring", "path": "<circle cx=\"12\" cy=\"15\" r=\"6\"/><path d=\"M9 6l3-3 3 3-3 3z\"/>"}, tablet: { left: 86, top: 3, size: 6.5 }, mobile: { left: 84, top: 2, size: 11 }, tilt: -6, speed: 0.12, spin: -8 },
+      { icon: {"title": "Bangle", "path": "<circle cx=\"12\" cy=\"12\" r=\"8\"/><circle cx=\"12\" cy=\"12\" r=\"5\"/>"}, tablet: { left: 88, top: 42, size: 6.5 }, mobile: { left: 88, top: 40, size: 11 }, tilt: 6, speed: 0.12, spin: -6 },
+      { icon: {"title": "Earring", "path": "<path d=\"M12 3a3 3 0 0 1 3 3\"/><path d=\"M12 6v3\"/><path d=\"M12 9l-3.5 6a3.8 3.8 0 0 0 7 0z\"/>"}, tablet: { left: 6, top: 52, size: 6 }, mobile: { left: 6, top: 50, size: 10 }, tilt: -4, speed: 0.18, spin: 8 },
+      { icon: {"title": "Temple haar", "path": "<path d=\"M3 5c1.5 8 5 13 9 13s7.5-5 9-13\"/><path d=\"M6 5c1 5 3 8 6 8s5-3 6-8\"/>"}, tablet: { left: 84, top: 86, size: 6.5 }, mobile: { left: 84, top: 84, size: 11 }, tilt: 10, speed: 0.14, spin: -8 },
+      { icon: {"title": "Kemp stone", "path": "<path d=\"M7 4h10l3 5-8 11L4 9z\"/><path d=\"M4 9h16M12 20L8.5 9l2-5M12 20l3.5-11-2-5\"/>"}, tablet: { left: 52, top: 92, size: 7 }, mobile: { left: 52, top: 90, size: 12 }, tilt: -6, speed: 0.1, spin: 6 }
+    ];
+    const nlIconsM = root.querySelector("#nl-icons-m");
+    function renderMobileNlIcons() {
+      nlIconsM.innerHTML = "";
+      const isMob = window.innerWidth < 768;
+      NL_ICONS_M.forEach((it) => {
+        const pos = isMob ? it.mobile : it.tablet;
+        const el = document.createElement("div");
+        el.className = "plx";
+        el.dataset.speed = it.speed;
+        el.dataset.rotate = it.spin;
+        el.style.cssText = `position:absolute;z-index:20;left:${pos.left}%;top:${pos.top}%;`;
+        el.innerHTML = `<div class="nl-icon-tile" style="width:${pos.size}vw;height:${pos.size}vw;rotate:${it.tilt}deg;"><svg viewBox="0 0 24 24" style="width:56%;height:56%;" role="img" aria-label="${it.icon.title}">${it.icon.path}</svg></div>`;
+        nlIconsM.appendChild(el);
+      });
+    }
+    renderMobileNlIcons();
+    // Notched card SVG masks
+    function applyNotchMasks() {
+      const cornerMap = { tl: { p: [0,0], in: [0,-1], out: [1,0] }, tr: { p: [1,0], in: [1,0], out: [0,1] }, br: { p: [1,1], in: [0,1], out: [-1,0] }, bl: { p: [0,1], in: [-1,0], out: [0,-1] } };
+      const sideMap = { left: { p: [0,1], dir: [0,-1], inward: [1,0] }, top: { p: [0,0], dir: [1,0], inward: [0,1] }, right: { p: [1,0], dir: [0,1], inward: [-1,0] }, bottom: { p: [1,1], dir: [-1,0], inward: [0,-1] } };
+      const add = (a, b, s1 = 0, c = [0,0], s2 = 0) => [a[0] + b[0]*s1 + c[0]*s2, a[1] + b[1]*s1 + c[1]*s2];
+      const normAt = (e) => (e.side === "left" || e.side === "bottom") ? 1 - (e.at ?? 0.5) : (e.at ?? 0.5);
+      const fmt = (pt) => pt.map(v => +v.toFixed(4)).join(",");
 
- // Newsletter parallax — clone updateParallax
- const plxEls=[...document.querySelectorAll('#pnx-nc .plx')];
- function updateParallax(){const vh=innerHeight;plxEls.forEach(el=>{const sp=parseFloat(el.dataset.speed||'0.2'),rot=parseFloat(el.dataset.rotate||'0');const r=el.getBoundingClientRect();const prevY=parseFloat(el.dataset.py||0);const h2=el.offsetHeight/2;const mid=(r.top+r.bottom)/2-prevY;const p=Math.max(0,vh-(mid-h2))/vh;const y=p*vh*sp;el.dataset.py=y;el.style.translate='0 '+y+'px';el.style.rotate=(rot?p*rot:0)+'deg';});}
- addEventListener('scroll',updateParallax,{passive:true});addEventListener('resize',updateParallax);updateParallax();
- // reveals
- const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.style.transition='opacity .9s cubic-bezier(.22,1,.36,1),transform .9s cubic-bezier(.22,1,.36,1)';e.target.style.opacity=1;e.target.style.transform='none';io.unobserve(e.target);}}),{threshold:.15});
- document.querySelectorAll('#pnx-nc .faq-item,#pnx-nc .footer-reveal').forEach((el,i)=>{el.style.opacity=0;el.style.transform='translateY(28px)';el.style.transitionDelay=(i%6*60)+'ms';io.observe(el);});
- return true;
-}
-let n=0;const t=setInterval(()=>{if(build()||++n>60)clearInterval(t);},250);
+      root.querySelectorAll(".notched-card").forEach((el) => {
+        const cuts = JSON.parse(el.dataset.cuts || "[]");
+        const corners = Object.fromEntries(cuts.filter(c => c.corner).map(c => [c.corner, c]));
+        const doCorner = (k) => {
+          const { p, in: inv, out } = cornerMap[k];
+          const c = corners[k];
+          if (!c) return [[p, 0.05]];
+          const [w, h] = inv[0] ? [c.w, c.h] : [c.h, c.w];
+          const neg = inv.map(v => -v);
+          return [[add(p, neg, w), 0.08], [add(p, neg, w, out, h), 0.08], [add(p, out, h), 0.05]];
+        };
+        const doSide = (s) => cuts.filter(c => c.side === s).sort((a,b) => normAt(a) - normAt(b)).flatMap((c) => {
+          const { p, dir, inward } = sideMap[c.side];
+          const vert = dir[0] === 0;
+          const span = vert ? c.h : c.w;
+          const depth = vert ? c.w : c.h;
+          const a0 = normAt(c) - span / 2;
+          const a1 = normAt(c) + span / 2;
+          return [[add(p, dir, a0), 0.08], [add(p, dir, a0, inward, depth), 0.08], [add(p, dir, a1, inward, depth), 0.08], [add(p, dir, a1), 0.08]];
+        });
+        const pts = [...doSide("left"), ...doCorner("tl"), ...doSide("top"), ...doCorner("tr"), ...doSide("right"), ...doCorner("br"), ...doSide("bottom"), ...doCorner("bl")];
+        const len = pts.length;
+        const segs = pts.map(([pt, rad], i) => {
+          const prev = pts[(i - 1 + len) % len][0];
+          const next = pts[(i + 1) % len][0];
+          const v1 = [prev[0] - pt[0], prev[1] - pt[1]];
+          const v2 = [next[0] - pt[0], next[1] - pt[1]];
+          const d1 = Math.hypot(...v1), d2 = Math.hypot(...v2);
+          const r = Math.min(rad, d1 / 2, d2 / 2);
+          const s = add(pt, v1, r / d1);
+          const e = add(pt, v2, r / d2);
+          return { start: s, end: e, c1: add(s, [pt[0]-s[0], pt[1]-s[1]], 0.5523), c2: add(e, [pt[0]-e[0], pt[1]-e[1]], 0.5523) };
+        });
+        const path = `M${fmt(segs[0].start)} ${segs.map(s => `L${fmt(s.start)} C${fmt(s.c1)} ${fmt(s.c2)} ${fmt(s.end)}`).join(" ")} Z`;
+        const url = `url("data:image/svg+xml,${encodeURIComponent(`<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1 1' preserveAspectRatio='none'><path d='${path}'/></svg>`)}") 0 0 / 100% 100% no-repeat`;
+        el.style.mask = url;
+        el.style.webkitMask = url;
+      });
+    }
+    applyNotchMasks();
+    function initFluidField(container) {
+      const isDark = container.dataset.fluidPalette === "dark";
+      const isSticky = container.dataset.fluidSticky === "true";
+      const palette = isDark
+        ? { light: [0.169, 0.086, 0.122], shade: [0.07, 0.03, 0.05] }
+        : { light: [0.99, 0.97, 0.95], shade: [0.90, 0.84, 0.82] };
+
+      const canvas = document.createElement("canvas");
+      canvas.className = isSticky ? "fluid-canvas-sticky" : "fluid-canvas-abs";
+      container.prepend(canvas);
+
+      const gl = canvas.getContext("webgl2", { alpha: false, antialias: false, depth: false, stencil: false });
+      if (!gl || !gl.getExtension("EXT_color_buffer_float")) { canvas.remove(); return; }
+
+      const vsSrc = `precision highp float; attribute vec2 aPosition; varying vec2 vUv,vL,vR,vT,vB; uniform vec2 texelSize;
+        void main(){ vUv=aPosition*0.5+0.5; vL=vUv-vec2(texelSize.x,0.0); vR=vUv+vec2(texelSize.x,0.0); vT=vUv+vec2(0.0,texelSize.y); vB=vUv-vec2(0.0,texelSize.y); gl_Position=vec4(aPosition,0.0,1.0); }`;
+      const P = `precision highp float; precision highp sampler2D; varying vec2 vUv,vL,vR,vT,vB;`;
+      const prog = (fs) => {
+        const sh = (t, s) => { const x = gl.createShader(t); gl.shaderSource(x, s); gl.compileShader(x); return x; };
+        const p = gl.createProgram();
+        gl.attachShader(p, sh(gl.VERTEX_SHADER, vsSrc));
+        gl.attachShader(p, sh(gl.FRAGMENT_SHADER, fs));
+        gl.bindAttribLocation(p, 0, "aPosition");
+        gl.linkProgram(p);
+        const u = {};
+        const n = gl.getProgramParameter(p, gl.ACTIVE_UNIFORMS);
+        for (let i = 0; i < n; i++) { const k = gl.getActiveUniform(p, i).name; u[k] = gl.getUniformLocation(p, k); }
+        return { p, u, use: () => gl.useProgram(p) };
+      };
+      const fbo = (w, h) => {
+        gl.activeTexture(gl.TEXTURE0);
+        const tex = gl.createTexture();
+        gl.bindTexture(gl.TEXTURE_2D, tex);
+        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
+        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+        gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA16F, w, h, 0, gl.RGBA, gl.HALF_FLOAT, null);
+        const fb = gl.createFramebuffer();
+        gl.bindFramebuffer(gl.FRAMEBUFFER, fb);
+        gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, tex, 0);
+        gl.viewport(0, 0, w, h); gl.clearColor(0, 0, 0, 1); gl.clear(gl.COLOR_BUFFER_BIT);
+        return { tex, fbo: fb, w, h, attach: (slot) => { gl.activeTexture(gl.TEXTURE0 + slot); gl.bindTexture(gl.TEXTURE_2D, tex); return slot; } };
+      };
+      const dbl = (w, h) => { const o = { read: fbo(w, h), write: fbo(w, h), w, h, swap() { [o.read, o.write] = [o.write, o.read]; } }; return o; };
+
+      const vb = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, vb);
+      gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1,-1,-1,1,1,1,1,-1]), gl.STATIC_DRAW);
+      const ib = gl.createBuffer(); gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, ib);
+      gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, new Uint16Array([0,1,2,0,2,3]), gl.STATIC_DRAW);
+      gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0); gl.enableVertexAttribArray(0);
+
+      const pSplat = prog(`${P} uniform sampler2D uTarget; uniform float aspectRatio; uniform vec3 color; uniform vec2 point; uniform float radius; void main(){ vec2 p=vUv-point; p.x*=aspectRatio; gl_FragColor=vec4(texture2D(uTarget,vUv).xyz+exp(-dot(p,p)/radius)*color,1.0); }`);
+      const pAdv = prog(`${P} uniform sampler2D uVelocity,uSource; uniform vec2 texelSize; uniform float dt,dissipation; void main(){ gl_FragColor=texture2D(uSource,vUv-dt*texture2D(uVelocity,vUv).xy*texelSize)/(1.0+dissipation*dt); }`);
+      const pCurl = prog(`${P} uniform sampler2D uVelocity; void main(){ gl_FragColor=vec4(0.5*(texture2D(uVelocity,vR).y-texture2D(uVelocity,vL).y-texture2D(uVelocity,vT).x+texture2D(uVelocity,vB).x),0.0,0.0,1.0); }`);
+      const pVort = prog(`${P} uniform sampler2D uVelocity,uCurl; uniform float curl,dt; void main(){ float L=texture2D(uCurl,vL).x,R=texture2D(uCurl,vR).x,T=texture2D(uCurl,vT).x,B=texture2D(uCurl,vB).x,C=texture2D(uCurl,vUv).x; vec2 f=0.5*vec2(abs(T)-abs(B),abs(R)-abs(L)); f/=length(f)+0.0001; f*=curl*C; f.y*=-1.0; gl_FragColor=vec4(clamp(texture2D(uVelocity,vUv).xy+f*dt,-1000.0,1000.0),0.0,1.0); }`);
+      const pDiv = prog(`${P} uniform sampler2D uVelocity; void main(){ float L=texture2D(uVelocity,vL).x,R=texture2D(uVelocity,vR).x,T=texture2D(uVelocity,vT).y,B=texture2D(uVelocity,vB).y; vec2 C=texture2D(uVelocity,vUv).xy; if(vL.x<0.0)L=-C.x; if(vR.x>1.0)R=-C.x; if(vT.y>1.0)T=-C.y; if(vB.y<0.0)B=-C.y; gl_FragColor=vec4(0.5*(R-L+T-B),0.0,0.0,1.0); }`);
+      const pClr = prog(`${P} uniform sampler2D uTexture; uniform float value; void main(){ gl_FragColor=value*texture2D(uTexture,vUv); }`);
+      const pPres = prog(`${P} uniform sampler2D uPressure,uDivergence; void main(){ gl_FragColor=vec4((texture2D(uPressure,vL).x+texture2D(uPressure,vR).x+texture2D(uPressure,vB).x+texture2D(uPressure,vT).x-texture2D(uDivergence,vUv).x)*0.25,0.0,0.0,1.0); }`);
+      const pGrad = prog(`${P} uniform sampler2D uPressure,uVelocity; void main(){ gl_FragColor=vec4(texture2D(uVelocity,vUv).xy-vec2(texture2D(uPressure,vR).x-texture2D(uPressure,vL).x,texture2D(uPressure,vT).x-texture2D(uPressure,vB).x),0.0,1.0); }`);
+      const pDisp = prog(`${P} uniform sampler2D uVelocity; uniform vec2 uView,uOffset,uLook,uTile; uniform float uScale,uTime,uTravel,uWake,uWakeMax; uniform vec3 uLight,uShade;
+        mat2 turn(float a){ return mat2(cos(a),sin(a),-sin(a),cos(a)); }
+        vec2 wander(float i,float t){ float a=i*0.37,b=0.6+fract(i/3.0)*0.9,c=0.8+fract((i+1.0)/4.0); return 0.5+0.5*vec2(sin(t*b+a),cos(t*c+a*1.5)); }
+        float weight(vec2 d){ return 1.0/(pow(length(d),3.5)+0.001); }
+        void main(){
+          vec2 frag=gl_FragCoord.xy*uScale+uOffset; vec2 view=frag/uView; vec2 p=(view-0.5)*uView/min(uView.x,uView.y);
+          vec2 o=8.0/uView;
+          vec2 drift=(texture2D(uVelocity,view).xy*2.0+texture2D(uVelocity,view+vec2(o.x,0.0)).xy+texture2D(uVelocity,view-vec2(o.x,0.0)).xy+texture2D(uVelocity,view+vec2(0.0,o.y)).xy+texture2D(uVelocity,view-vec2(0.0,o.y)).xy)/6.0*uWake;
+          float m=length(drift); if(m>uWakeMax)drift*=uWakeMax/m; p-=drift;
+          mat2 r=turn(uTile.x); vec2 lens=r*p+0.5; vec2 obj=r*(p-vec2(0.0,uTravel))+0.5; float t=0.5*uTime;
+          float radius=smoothstep(0.0,1.0,length(lens-0.5)); float centre=1.0-radius; vec2 warp=lens;
+          for(float i=1.0;i<=2.0;i++){ warp.x+=uLook.x*centre/i*sin(t+i*0.4*smoothstep(0.0,1.0,warp.y))*cos(0.2*t+i*2.4*smoothstep(0.0,1.0,warp.y)); warp.y+=uLook.x*centre/i*cos(t+i*2.0*smoothstep(0.0,1.0,warp.x)); }
+          vec2 uv=obj+warp-lens; vec2 eye=0.5+obj-lens; vec2 q=turn(-3.0*uLook.y*radius)*(uv-eye)+eye;
+          vec3 col=vec3(0.0); float tot=0.0;
+          for(int k=0;k<2;k++){ float fk=float(k); vec3 tone=k==0?uLight:uShade; vec2 d=q-wander(fk,t); float n=floor(d.x/uTile.y); float w0=weight(d-vec2(n*uTile.y,0.0)); float w1=weight(d-vec2((n+1.0)*uTile.y,0.0)); col+=tone*(w0+w1); tot+=w0+w1; }
+          gl_FragColor=vec4(col/max(tot,0.0001),1.0);
+        }`);
+
+      const blit = (target) => {
+        if (target) { gl.viewport(0, 0, target.w, target.h); gl.bindFramebuffer(gl.FRAMEBUFFER, target.fbo); }
+        else { gl.viewport(0, 0, gl.drawingBufferWidth, gl.drawingBufferHeight); gl.bindFramebuffer(gl.FRAMEBUFFER, null); }
+        gl.drawElements(gl.TRIANGLES, 6, gl.UNSIGNED_SHORT, 0);
+      };
+
+      let vel, pres, divFbo, curlFbo, sz = { w: 0, h: 0 };
+      const ensureSize = (w, h) => {
+        if (w === sz.w && h === sz.h) return;
+        sz = { w, h };
+        const ar = w / h, n = Math.round(64 * (ar < 1 ? 1 / ar : ar));
+        const [fw, fh] = ar > 1 ? [n, 64] : [64, n];
+        vel = dbl(fw, fh); pres = dbl(fw, fh); divFbo = fbo(fw, fh); curlFbo = fbo(fw, fh);
+      };
+
+      let splats = [], prevMouse = null, lastMove = -Infinity, active = false, raf = 0, lastT = performance.now(), lastDraw = 0;
+      const draw = (now) => {
+        const vw = window.innerWidth, vh = window.innerHeight;
+        const cw = Math.max(1, Math.round(0.33 * canvas.clientWidth)), ch = Math.max(1, Math.round(0.33 * canvas.clientHeight));
+        if (canvas.width !== cw || canvas.height !== ch) { canvas.width = cw; canvas.height = ch; }
+        ensureSize(vw, vh);
+        const dt = Math.min((now - lastT) / 1000, 1 / 30); lastT = now;
+        if (now - lastMove < 3500) {
+          for (const sp of splats.splice(0)) {
+            const ar = vw / vh;
+            pSplat.use(); gl.uniform1f(pSplat.u.aspectRatio, ar); gl.uniform2f(pSplat.u.point, sp.x / vw, 1 - sp.y / vh);
+            gl.uniform1f(pSplat.u.radius, 0.02 * (ar > 1 ? ar : 1)); gl.uniform1i(pSplat.u.uTarget, vel.read.attach(0));
+            gl.uniform3f(pSplat.u.color, 1400 * sp.dx / vw, 1400 * -sp.dy / vh, 0); blit(vel.write); vel.swap();
+          }
+          const tx = 1 / vel.w, ty = 1 / vel.h;
+          pCurl.use(); gl.uniform2f(pCurl.u.texelSize, tx, ty); gl.uniform1i(pCurl.u.uVelocity, vel.read.attach(0)); blit(curlFbo);
+          pVort.use(); gl.uniform2f(pVort.u.texelSize, tx, ty); gl.uniform1i(pVort.u.uVelocity, vel.read.attach(0)); gl.uniform1i(pVort.u.uCurl, curlFbo.attach(1)); gl.uniform1f(pVort.u.curl, 2); gl.uniform1f(pVort.u.dt, dt); blit(vel.write); vel.swap();
+          pDiv.use(); gl.uniform2f(pDiv.u.texelSize, tx, ty); gl.uniform1i(pDiv.u.uVelocity, vel.read.attach(0)); blit(divFbo);
+          pClr.use(); gl.uniform1i(pClr.u.uTexture, pres.read.attach(0)); gl.uniform1f(pClr.u.value, 0.8); blit(pres.write); pres.swap();
+          pPres.use(); gl.uniform2f(pPres.u.texelSize, tx, ty); gl.uniform1i(pPres.u.uDivergence, divFbo.attach(0));
+          for (let i = 0; i < 8; i++) { gl.uniform1i(pPres.u.uPressure, pres.read.attach(1)); blit(pres.write); pres.swap(); }
+          pGrad.use(); gl.uniform2f(pGrad.u.texelSize, tx, ty); gl.uniform1i(pGrad.u.uPressure, pres.read.attach(0)); gl.uniform1i(pGrad.u.uVelocity, vel.read.attach(1)); blit(vel.write); vel.swap();
+          pAdv.use(); gl.uniform2f(pAdv.u.texelSize, tx, ty); gl.uniform1f(pAdv.u.dt, dt); gl.uniform1i(pAdv.u.uVelocity, vel.read.attach(0)); gl.uniform1i(pAdv.u.uSource, vel.read.attach(0)); gl.uniform1f(pAdv.u.dissipation, 0.8); blit(vel.write); vel.swap();
+        }
+        const rect = canvas.getBoundingClientRect();
+        pDisp.use();
+        gl.uniform1i(pDisp.u.uVelocity, vel.read.attach(0));
+        gl.uniform2f(pDisp.u.uView, 0.33 * vw, 0.33 * vh);
+        gl.uniform2f(pDisp.u.uOffset, 0.33 * rect.left, (vh - rect.bottom) * 0.33);
+        gl.uniform1f(pDisp.u.uScale, canvas.clientWidth ? rect.width / canvas.clientWidth : 1);
+        gl.uniform1f(pDisp.u.uTime, REDUCED_MOTION ? 0 : (now / 1000) * 1.3);
+        gl.uniform1f(pDisp.u.uTravel, (window.scrollY / vh) * 0.12);
+        gl.uniform1f(pDisp.u.uWake, 0.5 / vel.w);
+        gl.uniform1f(pDisp.u.uWakeMax, 0.16);
+        gl.uniform3f(pDisp.u.uLight, ...palette.light);
+        gl.uniform3f(pDisp.u.uShade, ...palette.shade);
+        gl.uniform2f(pDisp.u.uLook, 0.4, 0.6);
+        gl.uniform2f(pDisp.u.uTile, 90 * Math.PI / 180, 1.5);
+        blit(null);
+      };
+
+      const loop = (t) => {
+        if (t - lastMove < 3500 || t - lastDraw > 33) { draw(t); lastDraw = t; }
+        raf = active && !REDUCED_MOTION ? requestAnimationFrame(loop) : 0;
+      };
+      const io = new IntersectionObserver(([ent]) => {
+        active = ent.isIntersecting && document.visibilityState === "visible";
+        if (active && !raf) raf = requestAnimationFrame(loop);
+        if (REDUCED_MOTION && ent.isIntersecting) draw(performance.now());
+      });
+      io.observe(container);
+      if (HAS_FINE_POINTER && !REDUCED_MOTION) {
+        window.addEventListener("pointermove", (e) => {
+          if (e.pointerType !== "mouse") return;
+          if (prevMouse) splats.push({ x: e.clientX, y: e.clientY, dx: e.clientX - prevMouse.x, dy: e.clientY - prevMouse.y });
+          prevMouse = { x: e.clientX, y: e.clientY };
+          lastMove = performance.now();
+        }, { passive: true });
+      }
+      draw(performance.now());
+    }
+
+    // Drop-curve clip-path scrub + inward rounding of #light-stage
+    // Clone: gsap timeline power2.out, trigger dropSection start "top 125%" end "top 30%", scrub.
+    // Desktop also insets light-stage 24px / rounds bottom 48px; <=1024px light-stage stays inset(0).
+    const dropSection = root.querySelector("#drop-section");
+    const dropCurve = root.querySelector("#drop-curve");
+    const dropBadge = root.querySelector("#drop-badge");
+    const lightStage = root.querySelector("#light-stage");
+    const dropVal = { value: 0 };
+    const renderDropCurve = () => {
+      const cx = window.innerWidth / 2;
+      const isMob = window.innerWidth < 768, isTab = window.innerWidth < 1025;
+      const r = isMob ? 50 : isTab ? 65 : 80;
+      const y = -r + dropVal.value * (2.4 * r);
+      const wing = 0.75 * r + dropVal.value * r;
+      dropCurve.style.clipPath = `path("M ${cx-r-wing} 198 L ${cx-r-wing} 200 C ${cx-r-0.2*wing} 200 ${cx-r} ${200+y-0.6*r} ${cx-r} ${200+y} A ${r} ${r} 0 0 0 ${cx+r} ${200+y} C ${cx+r} ${200+y-0.6*r} ${cx+r+0.2*wing} 200 ${cx+r+wing} 200 L ${cx+r+wing} 198 Z")`;
+      dropBadge.style.transform = `translate(-50%,-50%) translateY(${y}px) scale(${dropVal.value})`;
+      if (window.innerWidth >= 1025) {
+        const v = dropVal.value;
+        lightStage.style.clipPath = `inset(0px ${24*v}px 0px ${24*v}px round 0px 0px ${48*v}px ${48*v}px)`;
+      } else {
+        lightStage.style.clipPath = "inset(0px)";
+      }
+    };
+    const power2Out = (t) => 1 - Math.pow(1 - t, 2);
+    function updateDrop() {
+      const top = dropSection.getBoundingClientRect().top;
+      const vh = window.innerHeight;
+      const p = Math.min(1, Math.max(0, (vh * 1.25 - top) / (vh * 0.95)));
+      dropVal.value = REDUCED_MOTION ? 1 : power2Out(p);
+      renderDropCurve();
+    }
+
+    // Parallax elements in Newsletter (clone updateParallax math verbatim)
+    function updateParallax() {
+      if (REDUCED_MOTION) return;
+      const vh = window.innerHeight;
+      root.querySelectorAll(".plx").forEach((el) => {
+        const sp = parseFloat(el.dataset.speed || "0.2"), rot = parseFloat(el.dataset.rotate || "0");
+        const r = el.getBoundingClientRect();
+        const prevY = parseFloat(el.dataset.py || "0");
+        const h2 = el.offsetHeight / 2;
+        const mid = (r.top + r.bottom) / 2 - prevY;
+        if (mid + h2 < -vh * Math.abs(sp)) return;
+        const p = Math.max(0, vh - (mid - h2)) / vh;
+        const y = p * vh * sp;
+        el.dataset.py = y;
+        el.style.translate = "0 " + y + "px";
+        el.style.rotate = (rot ? p * rot : 0) + "deg";
+      });
+    }
+
+    // FAQ Reveal (clone: y40 autoAlpha0 0.9s stagger 0.07 expo.out, trigger #faq top 75%, once)
+    // Footer Reveal (clone: y24 0.9s stagger 0.06 power3.out, trigger #footer-wrap top 75%, reverse)
+    function revealSetup(sel, y, dur, stagger, ease, once) {
+      const els = [...root.querySelectorAll(sel)];
+      if (REDUCED_MOTION) return;
+      els.forEach((el, i) => {
+        el.style.opacity = "0";
+        el.style.transform = `translateY(${y}px)`;
+        el.style.transition = `opacity ${dur}s ${ease} ${i * stagger}s, transform ${dur}s ${ease} ${i * stagger}s`;
+      });
+      const io = new IntersectionObserver((es) => es.forEach((e) => {
+        if (e.isIntersecting) {
+          e.target.style.opacity = "1"; e.target.style.transform = "none";
+          if (once) io.unobserve(e.target);
+        } else if (!once) {
+          e.target.style.opacity = "0"; e.target.style.transform = `translateY(${y}px)`;
+        }
+      }), { rootMargin: "0px 0px -25% 0px" });
+      els.forEach((el) => io.observe(el));
+    }
+    revealSetup(".faq-item", 40, 0.9, 0.07, "cubic-bezier(0.16,1,0.3,1)", true);
+    revealSetup(".footer-reveal", 24, 0.9, 0.06, "cubic-bezier(0.22,1,0.36,1)", false);
+
+    // Footer fluid clip (clone updateFooterClip verbatim) + arc scrub 66% -> 50%
+    const footerClip = root.querySelector("#footer-fluid-clip");
+    const fTopLeft = root.querySelector("#footer-top-left");
+    const fBodyBg = root.querySelector("#footer-body-bg");
+    function updateFooterClip() {
+      const fr = footerClip.getBoundingClientRect(), tr = fTopLeft.getBoundingClientRect();
+      const csT = getComputedStyle(fTopLeft), csB = getComputedStyle(fBodyBg);
+      const w = fr.width, h = fr.height, x = tr.right - fr.left, y = tr.bottom - fr.top;
+      const rTL = parseFloat(csT.borderTopLeftRadius), rTR = parseFloat(csT.borderTopRightRadius);
+      const rBR = Math.min(parseFloat(csB.borderTopRightRadius), (w - x) / 2), rBot = parseFloat(csB.borderBottomLeftRadius);
+      const notch = Math.max(0, Math.min(28, y - rTR, w - x - rBR));
+      footerClip.style.clipPath = `path("M0 ${rTL}A${rTL} ${rTL} 0 0 1 ${rTL} 0H${x-rTR}A${rTR} ${rTR} 0 0 1 ${x} ${rTR}V${y-notch}A${notch} ${notch} 0 0 0 ${x+notch} ${y}H${w-rBR}A${rBR} ${rBR} 0 0 1 ${w} ${y+rBR}V${h-rBot}A${rBot} ${rBot} 0 0 1 ${w-rBot} ${h}H${rBot}A${rBot} ${rBot} 0 0 1 0 ${h-rBot}Z")`;
+    }
+    new ResizeObserver(updateFooterClip).observe(footerClip);
+    updateFooterClip();
+    function updateArc() {
+      const fr = root.querySelector("#footer-wrap").getBoundingClientRect();
+      const fp = Math.min(1, Math.max(0, (window.innerHeight - fr.top) / fr.height));
+      const at = root.querySelector("#footer-arc-text");
+      if (at) at.setAttribute("startOffset", (REDUCED_MOTION ? 50 : 66 - 16 * fp) + "%");
+    }
+
+    function onScroll() { updateDrop(); updateParallax(); updateArc(); }
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", () => { renderMobileNlIcons(); updateParallax(); updateDrop(); updateFooterClip(); });
+    onScroll();
+
+    // Newsletter Forms (clone validation/status; confirm on WhatsApp - no fake subscribe)
+    root.querySelectorAll(".nl-form").forEach((form) => {
+      const inp = form.querySelector("input");
+      const msg = form.querySelector(".nl-status");
+      form.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const val = inp.value.trim();
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(val)) {
+          msg.style.color = "var(--error)";
+          msg.textContent = "Please enter a valid email address.";
+          return;
+        }
+        msg.style.color = "rgba(250,246,242,0.7)";
+        msg.textContent = "Almost there. Confirm on WhatsApp to join.";
+        window.open("https://wa.me/919515232063?text=" + encodeURIComponent("Add me to the Paras NX new designs list. My email: " + val), "_blank");
+        inp.value = "";
+      });
+    });
+
+    // Footer Copy Email & Back to Top (clone; Paras email)
+    root.querySelector("#copy-email-btn").addEventListener("click", async () => {
+      const badge = root.querySelector("#copy-email-badge");
+      try { await navigator.clipboard.writeText("hello@parasnx.com"); } catch {}
+      badge.textContent = "Copied"; badge.style.background = "var(--orange)"; badge.style.color = "#fff";
+      setTimeout(() => { badge.textContent = "Copy"; badge.style.background = "var(--grey-600)"; badge.style.color = "var(--background)"; }, 1800);
+    });
+    root.querySelector("#back-to-top").addEventListener("click", () => window.scrollTo({ top: 0, behavior: REDUCED_MOTION ? "auto" : "smooth" }));
+
+    return true;
+  }
+  let n = 0;
+  const t = setInterval(() => { if (build() || ++n > 60) clearInterval(t); }, 250);
 })();
 </script>
 
