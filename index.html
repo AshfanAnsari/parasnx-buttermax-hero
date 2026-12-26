@@ -1006,5 +1006,441 @@ html.lenis, html.lenis body { height: auto; }
 })();
 </script>
 
+<!-- Paras Hero Depth + Blur + Shimmer (scoped strictly to #hero; #pnx-nc & bundle untouched) -->
+<style id="pnx-hero-depth-css">
+  #hero {
+    isolation: isolate;
+  }
+  #hero > :not(#pnx-hero-depth):not(header) {
+    position: relative;
+    z-index: 2;
+  }
+  #hero > header {
+    z-index: 40;
+  }
+
+  #pnx-hero-depth {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    overflow: hidden;
+    pointer-events: none;
+    user-select: none;
+  }
+
+  .pnx-depth-plane {
+    position: absolute;
+    inset: -24px;
+    pointer-events: none;
+    transform: translate3d(0, 0, 0);
+  }
+  #pnx-hero-depth.pnx-depth-active .pnx-depth-plane {
+    will-change: transform;
+  }
+
+  .pnx-depth-plane--arch { z-index: 0; }
+  .pnx-depth-plane--far  { z-index: 1; }
+  .pnx-depth-plane--near { z-index: 2; }
+
+  /* Subtle warm radial arch back-glow behind the carousel */
+  .pnx-arch-glow {
+    position: absolute;
+    left: 50%;
+    top: 63%;
+    width: min(86vw, 1080px);
+    height: clamp(260px, 44vh, 420px);
+    transform: translate(-50%, -50%);
+    border-radius: 50%;
+    background: radial-gradient(
+      ellipse at 50% 50%,
+      rgba(236, 92, 155, 0.14) 0%,
+      rgba(240, 210, 158, 0.16) 42%,
+      rgba(190, 218, 206, 0.08) 68%,
+      rgba(250, 246, 242, 0) 100%
+    );
+    filter: blur(24px);
+    pointer-events: none;
+  }
+
+  /* Vanshika-style blurred depth discs (Paras blush / rose / gold / sage family) */
+  .pnx-d-anchor {
+    position: absolute;
+    pointer-events: none;
+  }
+  .pnx-d-drift {
+    pointer-events: none;
+    animation: pnx-disc-drift var(--pnx-dur, 18s) ease-in-out var(--pnx-delay, 0s) infinite alternate;
+  }
+  #pnx-hero-depth:not(.pnx-depth-active) .pnx-d-drift {
+    animation-play-state: paused;
+  }
+
+  .pnx-disc {
+    border-radius: 50%;
+    pointer-events: none;
+  }
+
+  /* FAR PLANE — 8 soft small discs, blur 6–10px, slowest drift */
+  .pnx-far--1 { width: 82px; height: 82px; background: radial-gradient(circle at 38% 35%, #F6CEDC 0%, #E7A8C1 100%); filter: blur(7px); opacity: 0.60; }
+  .pnx-far--2 { width: 52px; height: 52px; background: radial-gradient(circle at 35% 35%, #F8E4BA 0%, #E5C27D 100%); filter: blur(6.5px); opacity: 0.56; }
+  .pnx-far--3 { width: 92px; height: 92px; background: radial-gradient(circle at 40% 35%, #D5E8DE 0%, #ACCBC0 100%); filter: blur(9px); opacity: 0.54; }
+  .pnx-far--4 { width: 58px; height: 58px; background: radial-gradient(circle at 38% 32%, #F4C4D5 0%, #E297B6 100%); filter: blur(7.5px); opacity: 0.52; }
+  .pnx-far--5 { width: 70px; height: 70px; background: radial-gradient(circle at 40% 35%, #F7DFB3 0%, #E3BA72 100%); filter: blur(8.5px); opacity: 0.54; }
+  .pnx-far--6 { width: 48px; height: 48px; background: radial-gradient(circle at 40% 40%, #E7BACB 0%, #C57A98 100%); filter: blur(6.5px); opacity: 0.42; }
+  .pnx-far--7 { width: 86px; height: 86px; background: radial-gradient(circle at 38% 35%, #F5CBD9 0%, #E29FB8 100%); filter: blur(9.5px); opacity: 0.52; }
+  .pnx-far--8 { width: 74px; height: 74px; background: radial-gradient(circle at 40% 38%, #D3E7DD 0%, #A9C9BC 100%); filter: blur(8.5px); opacity: 0.48; }
+
+  .pnx-fpos--1 { top: 14%; left: 14%; }
+  .pnx-fpos--2 { top: 10%; left: 30%; }
+  .pnx-fpos--3 { top: 11%; right: 24%; }
+  .pnx-fpos--4 { top: 20%; right: 13%; }
+  .pnx-fpos--5 { top: 34%; left: 10%; }
+  .pnx-fpos--6 { top: 36%; right: 9%; }
+  .pnx-fpos--7 { bottom: 13%; left: 17%; }
+  .pnx-fpos--8 { bottom: 11%; right: 18%; }
+
+  /* NEAR PLANE — 3 huge edge-cropped corner discs, blur 14–20px, low opacity */
+  .pnx-near--tl {
+    width: 380px;
+    height: 380px;
+    background: radial-gradient(circle at 58% 58%, #F4C4D6 0%, #E59CB9 48%, rgba(229, 156, 185, 0) 80%);
+    filter: blur(18px);
+    opacity: 0.56;
+  }
+  .pnx-near--tr {
+    width: 420px;
+    height: 420px;
+    background: radial-gradient(circle at 42% 58%, #F6DFB1 0%, #E4BC74 50%, rgba(228, 188, 116, 0) 80%);
+    filter: blur(20px);
+    opacity: 0.50;
+  }
+  .pnx-near--bl {
+    width: 320px;
+    height: 320px;
+    background: radial-gradient(circle at 54% 48%, #CBE4D7 0%, #A3C8BA 48%, rgba(163, 200, 186, 0) 80%);
+    filter: blur(18px);
+    opacity: 0.50;
+  }
+
+  .pnx-npos--tl { top: -145px; left: -140px; }
+  .pnx-npos--tr { top: -135px; right: -165px; }
+  .pnx-npos--bl { bottom: -175px; left: -88px; }
+
+  @keyframes pnx-disc-drift {
+    0%   { transform: translate3d(calc(var(--pnx-dx, 8px) * -0.5), calc(var(--pnx-dy, 6px) * -0.5), 0); }
+    100% { transform: translate3d(calc(var(--pnx-dx, 8px) *  0.5), calc(var(--pnx-dy, 6px) *  0.5), 0); }
+  }
+
+  @media (max-width: 767px) {
+    .pnx-arch-glow {
+      top: 61%;
+      width: 112vw;
+      height: 280px;
+      filter: blur(20px);
+    }
+    .pnx-far--1 { width: 58px; height: 58px; filter: blur(6.5px); opacity: 0.54; }
+    .pnx-far--2 { width: 38px; height: 38px; filter: blur(6px); opacity: 0.46; }
+    .pnx-far--3 { width: 62px; height: 62px; filter: blur(8px); opacity: 0.48; }
+    .pnx-far--4 { width: 42px; height: 42px; filter: blur(6.5px); opacity: 0.46; }
+    .pnx-far--5 { width: 48px; height: 48px; filter: blur(7px); opacity: 0.46; }
+    .pnx-far--6 { width: 36px; height: 36px; filter: blur(6px); opacity: 0.36; }
+    .pnx-far--7 { width: 60px; height: 60px; filter: blur(8px); opacity: 0.48; }
+    .pnx-far--8 { width: 52px; height: 52px; filter: blur(7.5px); opacity: 0.44; }
+
+    .pnx-fpos--1 { top: 12%; left: 5%; }
+    .pnx-fpos--2 { top: 9%; left: 26%; }
+    .pnx-fpos--3 { top: 10%; right: 16%; }
+    .pnx-fpos--4 { top: 18%; right: 4%; }
+    .pnx-fpos--5 { top: 44%; left: 3%; }
+    .pnx-fpos--6 { top: 45%; right: 3%; }
+    .pnx-fpos--7 { bottom: 13%; left: 6%; }
+    .pnx-fpos--8 { bottom: 11%; right: 7%; }
+
+    .pnx-near--tl { width: 240px; height: 240px; filter: blur(14px); opacity: 0.52; }
+    .pnx-near--tr { width: 260px; height: 260px; filter: blur(16px); opacity: 0.46; }
+    .pnx-near--bl { width: 230px; height: 230px; filter: blur(15px); opacity: 0.46; }
+
+    .pnx-npos--tl { top: -95px; left: -95px; }
+    .pnx-npos--tr { top: -85px; right: -115px; }
+    .pnx-npos--bl { bottom: -105px; left: -88px; }
+  }
+
+  /* Shiny shimmer text — hero headline ONLY, fallback dark ink */
+  #hero h1.pnx-hero-shimmer {
+    color: #1D1216;
+  }
+  @supports ((-webkit-background-clip: text) or (background-clip: text)) {
+    #hero h1.pnx-hero-shimmer {
+      background-image: linear-gradient(
+        108deg,
+        #1D1216 0%,
+        #1D1216 39%,
+        #5B1226 43%,
+        #C93877 46.5%,
+        #EC5C9B 48.5%,
+        #C78D24 50.5%,
+        #DEAA43 52.5%,
+        #DF4B8D 55%,
+        #5B1226 58.5%,
+        #1D1216 61.5%,
+        #1D1216 100%
+      );
+      background-size: 260% 100%;
+      background-position: 100% 50%;
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation: pnx-shimmer-sweep 6.4s ease-in-out infinite;
+    }
+  }
+
+  @keyframes pnx-shimmer-sweep {
+    0%   { background-position: 100% 50%; }
+    20%  { background-position: 100% 50%; }
+    72%  { background-position: 0% 50%; }
+    100% { background-position: 0% 50%; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .pnx-d-drift {
+      animation: none !important;
+    }
+    .pnx-depth-plane {
+      will-change: auto !important;
+    }
+    @supports ((-webkit-background-clip: text) or (background-clip: text)) {
+      #hero h1.pnx-hero-shimmer {
+        animation: none !important;
+        background-image: linear-gradient(108deg, #1D1216 0%, #4B122B 45%, #B83D74 62%, #B58124 78%, #1D1216 100%);
+        background-size: 100% 100%;
+        background-position: 50% 50%;
+      }
+    }
+  }
+</style>
+<script id="pnx-hero-depth-js">
+(function () {
+  if (window.__pnxHeroDepthInit) return;
+  window.__pnxHeroDepthInit = true;
+
+  const REDUCED = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  let activeHero = null;
+  let cleanupActive = null;
+
+  function buildMarkup() {
+    const wrap = document.createElement("div");
+    wrap.id = "pnx-hero-depth";
+    wrap.setAttribute("aria-hidden", "true");
+    wrap.innerHTML =
+      '<div class="pnx-depth-plane pnx-depth-plane--arch">' +
+        '<div class="pnx-arch-glow"></div>' +
+      '</div>' +
+      '<div class="pnx-depth-plane pnx-depth-plane--far">' +
+        '<div class="pnx-d-anchor pnx-fpos--1"><div class="pnx-d-drift" style="--pnx-dx:10px;--pnx-dy:7px;--pnx-dur:17s;--pnx-delay:-2s"><div class="pnx-disc pnx-far--1"></div></div></div>' +
+        '<div class="pnx-d-anchor pnx-fpos--2"><div class="pnx-d-drift" style="--pnx-dx:-7px;--pnx-dy:9px;--pnx-dur:21s;--pnx-delay:-6s"><div class="pnx-disc pnx-far--2"></div></div></div>' +
+        '<div class="pnx-d-anchor pnx-fpos--3"><div class="pnx-d-drift" style="--pnx-dx:9px;--pnx-dy:-8px;--pnx-dur:19s;--pnx-delay:-4s"><div class="pnx-disc pnx-far--3"></div></div></div>' +
+        '<div class="pnx-d-anchor pnx-fpos--4"><div class="pnx-d-drift" style="--pnx-dx:-8px;--pnx-dy:-6px;--pnx-dur:23s;--pnx-delay:-9s"><div class="pnx-disc pnx-far--4"></div></div></div>' +
+        '<div class="pnx-d-anchor pnx-fpos--5"><div class="pnx-d-drift" style="--pnx-dx:6px;--pnx-dy:10px;--pnx-dur:20s;--pnx-delay:-3s"><div class="pnx-disc pnx-far--5"></div></div></div>' +
+        '<div class="pnx-d-anchor pnx-fpos--6"><div class="pnx-d-drift" style="--pnx-dx:-9px;--pnx-dy:7px;--pnx-dur:18s;--pnx-delay:-7s"><div class="pnx-disc pnx-far--6"></div></div></div>' +
+        '<div class="pnx-d-anchor pnx-fpos--7"><div class="pnx-d-drift" style="--pnx-dx:8px;--pnx-dy:-7px;--pnx-dur:22s;--pnx-delay:-5s"><div class="pnx-disc pnx-far--7"></div></div></div>' +
+        '<div class="pnx-d-anchor pnx-fpos--8"><div class="pnx-d-drift" style="--pnx-dx:-7px;--pnx-dy:-9px;--pnx-dur:24s;--pnx-delay:-11s"><div class="pnx-disc pnx-far--8"></div></div></div>' +
+      '</div>' +
+      '<div class="pnx-depth-plane pnx-depth-plane--near">' +
+        '<div class="pnx-d-anchor pnx-npos--tl"><div class="pnx-d-drift" style="--pnx-dx:12px;--pnx-dy:10px;--pnx-dur:26s;--pnx-delay:-4s"><div class="pnx-disc pnx-near--tl"></div></div></div>' +
+        '<div class="pnx-d-anchor pnx-npos--tr"><div class="pnx-d-drift" style="--pnx-dx:-14px;--pnx-dy:9px;--pnx-dur:28s;--pnx-delay:-8s"><div class="pnx-disc pnx-near--tr"></div></div></div>' +
+        '<div class="pnx-d-anchor pnx-npos--bl"><div class="pnx-d-drift" style="--pnx-dx:11px;--pnx-dy:-10px;--pnx-dur:25s;--pnx-delay:-6s"><div class="pnx-disc pnx-near--bl"></div></div></div>' +
+      '</div>';
+    return wrap;
+  }
+
+  function applyShimmer(hero) {
+    const h1 = hero.querySelector("h1");
+    if (h1 && !h1.classList.contains("pnx-hero-shimmer")) {
+      h1.classList.add("pnx-hero-shimmer");
+    }
+  }
+
+  function attach(hero) {
+    if (activeHero === hero) {
+      applyShimmer(hero);
+      return;
+    }
+    if (cleanupActive) {
+      cleanupActive();
+      cleanupActive = null;
+    }
+    activeHero = hero;
+
+    let layer = hero.querySelector("#pnx-hero-depth");
+    if (!layer) {
+      layer = buildMarkup();
+      hero.insertBefore(layer, hero.firstChild);
+    }
+    applyShimmer(hero);
+
+    if (REDUCED) {
+      layer.classList.remove("pnx-depth-active");
+      cleanupActive = () => { activeHero = null; };
+      return;
+    }
+
+    const archPlane = layer.querySelector(".pnx-depth-plane--arch");
+    const farPlane = layer.querySelector(".pnx-depth-plane--far");
+    const nearPlane = layer.querySelector(".pnx-depth-plane--near");
+
+    // Cached geometry (updated only on init & debounced resize — zero layout reads in rAF)
+    let heroTop = 0, heroLeft = 0, heroW = window.innerWidth || 1440, heroH = window.innerHeight || 900;
+    function cacheRect() {
+      const r = hero.getBoundingClientRect();
+      heroTop = r.top + window.scrollY;
+      heroLeft = r.left + window.scrollX;
+      heroW = Math.max(1, r.width);
+      heroH = Math.max(1, r.height);
+    }
+    cacheRect();
+
+    let visible = true;
+    let rafId = 0;
+    let lastT = 0;
+    let targetPx = 0, targetPy = 0, curPx = 0, curPy = 0;
+    let targetSp = 0, curSp = 0;
+
+    function applyTransforms() {
+      // Far plane: gentle shift (6px pointer, +10px scroll)
+      const fx = (curPx * 6).toFixed(2);
+      const fy = (curPy * 5 + curSp * 12).toFixed(2);
+      farPlane.style.transform = `translate3d(${fx}px,${fy}px,0)`;
+
+      // Arch glow: subtle counter-lift
+      const ax = (curPx * -9).toFixed(2);
+      const ay = (curPy * -5 + curSp * -8).toFixed(2);
+      archPlane.style.transform = `translate3d(${ax}px,${ay}px,0)`;
+
+      // Near plane: deeper opposite shift (19px pointer, -22px scroll)
+      const nx = (curPx * -19).toFixed(2);
+      const ny = (curPy * -14 + curSp * -22).toFixed(2);
+      nearPlane.style.transform = `translate3d(${nx}px,${ny}px,0)`;
+    }
+
+    function stopLoop() {
+      if (rafId) {
+        cancelAnimationFrame(rafId);
+        rafId = 0;
+      }
+    }
+
+    function tick(now) {
+      if (!visible) { rafId = 0; return; }
+      const dt = Math.min(0.05, Math.max(0.001, (now - lastT) / 1000));
+      lastT = now;
+      const a = 1 - Math.exp(-dt * 7.5);
+      curPx += (targetPx - curPx) * a;
+      curPy += (targetPy - curPy) * a;
+      curSp += (targetSp - curSp) * a;
+
+      if (
+        Math.abs(targetPx - curPx) < 0.001 &&
+        Math.abs(targetPy - curPy) < 0.001 &&
+        Math.abs(targetSp - curSp) < 0.001
+      ) {
+        curPx = targetPx;
+        curPy = targetPy;
+        curSp = targetSp;
+        applyTransforms();
+        rafId = 0;
+        return;
+      }
+      applyTransforms();
+      rafId = requestAnimationFrame(tick);
+    }
+
+    function wake() {
+      if (!visible || rafId) return;
+      lastT = performance.now();
+      rafId = requestAnimationFrame(tick);
+    }
+
+    function onScroll() {
+      const sp = Math.max(0, Math.min(1, (window.scrollY - heroTop) / heroH));
+      targetSp = sp;
+      wake();
+    }
+
+    function onPointerMove(e) {
+      if (!visible || e.pointerType === "touch") return;
+      const nx = ((e.clientX - (heroLeft - window.scrollX)) / heroW) * 2 - 1;
+      const ny = ((e.clientY - (heroTop - window.scrollY)) / heroH) * 2 - 1;
+      targetPx = Math.max(-1, Math.min(1, nx));
+      targetPy = Math.max(-1, Math.min(1, ny));
+      wake();
+    }
+
+    function onPointerLeave() {
+      targetPx = 0;
+      targetPy = 0;
+      wake();
+    }
+
+    let resizeTimer = 0;
+    function onResize() {
+      clearTimeout(resizeTimer);
+      resizeTimer = setTimeout(() => {
+        cacheRect();
+        onScroll();
+      }, 150);
+    }
+
+    const io = new IntersectionObserver(([entry]) => {
+      visible = entry.isIntersecting;
+      layer.classList.toggle("pnx-depth-active", visible);
+      if (visible) {
+        cacheRect();
+        onScroll();
+      } else {
+        stopLoop();
+      }
+    }, { rootMargin: "120px 0px 120px 0px" });
+    io.observe(hero);
+
+    layer.classList.add("pnx-depth-active");
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onResize, { passive: true });
+    hero.addEventListener("pointermove", onPointerMove, { passive: true });
+    hero.addEventListener("pointerleave", onPointerLeave, { passive: true });
+
+    cleanupActive = () => {
+      stopLoop();
+      clearTimeout(resizeTimer);
+      io.disconnect();
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onResize);
+      hero.removeEventListener("pointermove", onPointerMove);
+      hero.removeEventListener("pointerleave", onPointerLeave);
+      activeHero = null;
+    };
+  }
+
+  function scan() {
+    const hero = document.querySelector("#hero");
+    if (hero) {
+      attach(hero);
+    } else if (cleanupActive) {
+      cleanupActive();
+      cleanupActive = null;
+    }
+  }
+
+  const rootEl = document.getElementById("root") || document.body;
+  const mo = new MutationObserver(scan);
+  mo.observe(rootEl, { childList: true, subtree: true });
+  scan();
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", scan, { once: true });
+  }
+})();
+</script>
+
 </body>
 </html>
