@@ -1,31 +1,109 @@
+/* Paras V1 Orra fix 2026-12-29 — maroon #4A1020 / emerald #0B4F3A / white / little gold.
+   Hero: separate mobile + laptop pictures, words over the picture, no clickable
+   hero elements. Tiles: Orra sizes — small, rounded, inset, peek rails. */
 #top{display:none!important}
-#orra-hero{position:relative;width:100%;height:calc(100dvh - 44px);min-height:540px;max-height:920px;overflow:hidden;background:#2e3438;color:#fff;font-family:Inter,system-ui,sans-serif}
+:root{--pnx-maroon:#4A1020;--pnx-emerald:#0B4F3A;--pnx-gold:#A6823F}
+
+/* ---------- HERO (laptop picture, words left inside the picture) ---------- */
+#orra-hero{position:relative;width:100%;height:min(78dvh,760px);min-height:520px;overflow:hidden;background:#26302c;color:#fff;font-family:Inter,system-ui,sans-serif}
 #orra-hero .oh-slide{position:absolute;inset:0;opacity:0;transition:opacity .9s ease;pointer-events:none}
-#orra-hero .oh-slide.on{opacity:1;pointer-events:auto}
-#orra-hero .oh-slide img{width:100%;height:100%;object-fit:cover;object-position:center;display:block}
-#orra-hero .oh-shade{position:absolute;inset:0;background:linear-gradient(90deg,rgba(24,30,34,.72) 0%,rgba(24,30,34,.42) 42%,rgba(24,30,34,0) 72%),linear-gradient(0deg,rgba(24,30,34,.45),transparent 40%)}
-#orra-hero .oh-copy{position:absolute;left:clamp(22px,6vw,84px);top:50%;transform:translateY(-50%);max-width:520px;z-index:2}
-#orra-hero .oh-eyebrow{font-family:Cinzel,serif;font-size:11px;letter-spacing:.34em;text-transform:uppercase;color:#d8bc7e;margin:0 0 16px}
-#orra-hero h1{font-family:"Cormorant Garamond",serif;font-weight:500;font-size:clamp(42px,5.6vw,76px);line-height:1.02;margin:0 0 16px}
-#orra-hero .oh-sub{font-size:15px;line-height:1.65;color:rgba(255,255,255,.86);margin:0 0 28px;max-width:430px}
-#orra-hero .oh-ctas{display:flex;gap:12px;flex-wrap:wrap}
-#orra-hero .oh-btn{display:inline-block;padding:13px 26px;border-radius:999px;font-size:12px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;text-decoration:none;transition:.25s}
-#orra-hero .oh-btn.solid{background:#fff;color:#1d1d1f}
-#orra-hero .oh-btn.solid:hover{background:#d8bc7e}
-#orra-hero .oh-btn.ghost{border:1px solid rgba(255,255,255,.65);color:#fff}
-#orra-hero .oh-btn.ghost:hover{background:rgba(255,255,255,.14)}
-#orra-hero .oh-dots{position:absolute;bottom:24px;left:50%;transform:translateX(-50%);display:flex;gap:8px;z-index:3}
-#orra-hero .oh-dot{width:26px;height:3px;border:0;border-radius:99px;background:rgba(255,255,255,.4);cursor:pointer;padding:0;transition:.3s}
-#orra-hero .oh-dot.on{background:#fff;width:40px}
-#orra-hero .oh-arrow{position:absolute;top:50%;transform:translateY(-50%);z-index:3;width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.4);background:rgba(24,30,34,.28);color:#fff;font-size:20px;cursor:pointer;backdrop-filter:blur(6px)}
-#orra-hero .oh-arrow:hover{background:rgba(24,30,34,.55)}
-#orra-hero .oh-prev{left:18px}#orra-hero .oh-next{right:18px}
+#orra-hero .oh-slide.on{opacity:1}
+#orra-hero picture,#orra-hero img{width:100%;height:100%;display:block}
+#orra-hero img{object-fit:cover;object-position:center}
+#orra-hero .oh-shade{position:absolute;inset:0;background:linear-gradient(90deg,rgba(11,40,30,.66) 0%,rgba(11,40,30,.34) 40%,rgba(11,40,30,0) 68%),linear-gradient(0deg,rgba(38,8,18,.38),transparent 42%)}
+#orra-hero .oh-copy{position:absolute;left:clamp(28px,6vw,88px);top:50%;transform:translateY(-50%);max-width:500px;z-index:2}
+#orra-hero .oh-eyebrow{font-family:Cinzel,serif;font-size:11px;letter-spacing:.34em;text-transform:uppercase;color:#e3c98d;margin:0 0 16px}
+#orra-hero h1,#orra-hero .oh-title{font-family:"Cormorant Garamond",serif;font-weight:500;font-size:clamp(44px,5.4vw,74px);line-height:1.02;margin:0 0 16px}
+#orra-hero .oh-sub{font-size:15px;line-height:1.65;color:rgba(255,255,255,.88);margin:0;max-width:420px}
+
+/* ---------- CATEGORY RAIL (Orra) ---------- */
+.pnx-cats-hidden{display:none!important}
+.pnx-catrail-sec{background:#fff;padding:34px 0 8px;font-family:Inter,system-ui,sans-serif}
+.pnx-catrail-sec h2{font-family:"Cormorant Garamond",serif;font-weight:600;font-size:30px;color:var(--pnx-maroon);text-align:center;margin:0}
+.pnx-rail-sub{font-size:13px;color:#6E6E73;text-align:center;margin:6px 16px 0}
+.pnx-rail{display:flex;gap:14px;overflow-x:auto;padding:20px 16px 14px;scroll-snap-type:x mandatory;scrollbar-width:none;justify-content:center}
+.pnx-rail::-webkit-scrollbar{display:none}
+.pnx-cat{flex:0 0 124px;scroll-snap-align:start;background:none;border:0;padding:0;cursor:pointer;text-align:center;font-family:inherit}
+.pnx-cat-img{display:block;width:124px;height:150px;border-radius:16px;overflow:hidden;background:#F5F5F7}
+.pnx-cat-img img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .6s ease}
+.pnx-cat:hover .pnx-cat-img img{transform:scale(1.04)}
+.pnx-cat:first-child .pnx-cat-img img{object-position:82% center}
+.pnx-cat-label{display:block;margin-top:9px;font-size:13px;font-weight:500;color:#1D1D1F}
+
+/* ---------- SECTION HEADINGS ---------- */
+#latest h2,#most-loved h2,#promises h2,#occasions h2,#showroom h2{font-family:"Cormorant Garamond",serif!important;font-weight:600;color:var(--pnx-maroon)}
+
+/* ---------- COLLECTION CARDS (promo pair) ---------- */
+.pnx-collections{padding:12px 16px!important;gap:14px!important;max-width:1280px;margin:0 auto}
+.pnx-collections>div{border-radius:16px;height:440px!important}
+.pnx-collections img{border-radius:16px}
+
+/* ---------- PRODUCT / OCCASION TILES (laptop: 4-up, aligned container) ---------- */
+#latest>div,#most-loved>div{max-width:1240px!important}
+#most-loved .grid{grid-template-columns:repeat(4,1fr)!important;gap:16px!important}
+#most-loved article>div:first-child{border-radius:14px}
+#occasions{padding:0 16px 16px!important;max-width:1280px;margin:0 auto}
+#occasions>div:first-child{background:#fff!important;padding:34px 16px 6px!important}
+#occasions .grid{grid-template-columns:repeat(4,1fr)!important;gap:14px!important}
+#occasions button{height:auto!important;aspect-ratio:3/4;border-radius:16px}
+#occasions button img{border-radius:16px}
+#latest article{width:272px!important}
+#latest article>div:first-child{border-radius:14px}
+#latest .snap-x{gap:14px!important}
+
+/* ---------- PHONE (<=640px): Orra arrangement ---------- */
 @media(max-width:640px){
-#orra-hero{height:82dvh;min-height:500px}
-#orra-hero .oh-shade{background:linear-gradient(0deg,rgba(24,30,34,.82) 0%,rgba(24,30,34,.35) 52%,transparent 78%)}
-#orra-hero .oh-copy{left:22px;right:22px;top:auto;bottom:64px;transform:none}
-#orra-hero h1{font-size:42px}
-#orra-hero .oh-sub{font-size:14px;margin-bottom:20px}
-#orra-hero .oh-arrow{display:none}
-#orra-hero .oh-slide img{object-position:68% center}
+  /* hero: separate portrait picture, words in lower third of the picture */
+  #orra-hero{height:auto;aspect-ratio:390/500;min-height:0;max-height:580px}
+  #orra-hero .oh-shade{background:linear-gradient(0deg,rgba(38,8,18,.86) 0%,rgba(38,8,18,.55) 34%,rgba(11,40,30,.12) 58%,transparent 76%)}
+  #orra-hero .oh-copy{left:0;right:0;top:auto;bottom:22px;transform:none;text-align:center;padding:0 28px;max-width:none}
+  #orra-hero .oh-eyebrow{margin-bottom:10px}
+  #orra-hero h1,#orra-hero .oh-title{font-size:34px;margin-bottom:8px;text-shadow:0 1px 14px rgba(0,0,0,.45)}
+  #orra-hero .oh-eyebrow{text-shadow:0 1px 10px rgba(0,0,0,.8)}
+  #orra-hero .oh-sub{font-size:13.5px;line-height:1.55;margin:0 auto;max-width:320px}
+
+  /* category rail: 90px tiles, rounded-14, 10px gap, 3 full + 4th peek at 390 */
+  .pnx-catrail-sec{padding:26px 0 2px}
+  .pnx-catrail-sec h2{font-size:19px}
+  .pnx-rail-sub{font-size:12.5px}
+  .pnx-rail{gap:10px;padding:16px 16px 12px;justify-content:flex-start}
+  .pnx-cat{flex-basis:90px}
+  .pnx-cat-img{width:90px;height:113px;border-radius:14px}
+  .pnx-cat-label{font-size:12px;margin-top:7px}
+
+  /* sections: 16px side padding, small centred serif headings */
+  #latest,#most-loved{padding:30px 16px!important}
+  #latest h2,#most-loved h2,#promises h2,#occasions h2,#showroom h2{font-size:19px!important;line-height:1.2!important;text-align:center}
+  #latest>div>div:first-child{flex-direction:column;align-items:center;text-align:center;gap:6px}
+  #latest p,#most-loved p{font-size:12.5px}
+
+  /* latest product rail: 2 full + peek, small */
+  #latest .snap-x{gap:10px!important;margin-top:18px!important}
+  #latest article{width:164px!important}
+  #latest article>div:first-child{border-radius:12px;aspect-ratio:1/1!important}
+  #latest article h3{font-size:13px!important}
+
+  /* collection cards: 85% width peek carousel, rounded inset */
+  .pnx-collections{display:flex!important;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding:6px 16px 14px!important;gap:10px!important}
+  .pnx-collections::-webkit-scrollbar{display:none}
+  .pnx-collections>div{flex:0 0 85%;scroll-snap-align:start;height:400px!important;border-radius:16px}
+  .pnx-collections h3{font-size:26px!important}
+
+  /* most-loved products: 2-up small, 10px gap, rounded-12, fixed aspect */
+  #most-loved .grid{grid-template-columns:repeat(2,1fr)!important;gap:10px!important;margin-top:18px!important}
+  #most-loved article>div:first-child{border-radius:12px;aspect-ratio:4/5!important}
+  #most-loved article>div:last-child{padding:9px 2px 2px!important}
+  #most-loved article h3{font-size:13px!important}
+  #most-loved article button[aria-label="Save item"]{width:30px;height:30px;top:8px;right:8px}
+
+  /* occasions: 2-up small, label inside tile, rounded-12 */
+  #occasions{padding:0 16px 14px!important}
+  #occasions>div:first-child{padding:26px 8px 4px!important}
+  #occasions .grid{grid-template-columns:repeat(2,1fr)!important;gap:10px!important;margin-top:14px!important}
+  #occasions button{aspect-ratio:3/4;border-radius:12px;padding-bottom:16px!important}
+  #occasions button img{border-radius:12px}
+  #occasions h3{font-size:16px!important}
+  #occasions button p{font-size:11px!important}
+
+  #promises,#showroom{padding:30px 16px!important}
 }
